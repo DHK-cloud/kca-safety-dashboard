@@ -75,7 +75,26 @@
 .cover-play{position:relative;width:100%;border:0;padding:0;background:transparent;text-align:left;cursor:pointer}.cover-play .art{min-height:180px}.cover-play>span{position:absolute;right:18px;bottom:18px;border-radius:9px;background:#103b48;color:white;padding:9px 13px;font-weight:700}
 </style>
   
-</head>
+<style>
+.content-card.issue{border-color:#d7e3e3;box-shadow:0 3px 12px #143d4b08;align-self:start}
+.issue .card-hit{display:flex;flex-direction:column;height:auto;align-items:stretch}
+.issue .issue-cover{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2.4;background:linear-gradient(115deg,#092e46 2%,var(--sky) 66%,var(--light));color:#fff;container-type:inline-size}
+.issue-cover>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.issue-cover .edition{position:absolute;left:6.3%;top:18%;font-size:clamp(11px,3.25cqw,16px);letter-spacing:.045em;font-weight:600;color:#e0fafb}
+.issue-cover .edition b{font-weight:800;letter-spacing:.04em}
+.issue-cover .month{position:absolute;left:6%;top:32%;font-size:clamp(24px,8.7cqw,47px);letter-spacing:-.06em;font-weight:750;line-height:1.22}
+.issue-cover .month b{font-size:1.25em;font-weight:800;letter-spacing:-.05em;margin-right:.08em;font-variant-numeric:tabular-nums}
+.issue .issue-info{display:flex;flex-direction:column;gap:13px;padding:17px 19px 16px}
+.issue .issue-title{font-size:clamp(16px,1.45vw,19px);font-weight:750;line-height:1.45;letter-spacing:-.04em;word-break:keep-all;color:#103646;overflow-wrap:anywhere}
+.issue .issue-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.issue .issue-state,.issue .issue-action{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:650;line-height:1.4}
+.issue .issue-state{color:#586e76}
+.issue .issue-state svg.icon{width:15px;height:15px;position:static;opacity:1}
+.issue .issue-action{color:#076654;background:#e9f6f1;border-radius:8px;padding:9px 13px;gap:10px;transition:background .18s,color .18s}
+.issue .card-hit:hover .issue-action,.issue .card-hit:focus-visible .issue-action{background:#086959;color:white}
+.issue .card-hit:focus-visible{outline:3px solid #09987a;outline-offset:-4px}
+@media(max-width:500px){.issue .issue-info{padding:14px 16px}.issue .issue-title{font-size:17px}}
+</style></head>
 <body>
   <a class="skip" href="#main">본문으로 이동</a>
   <div class="topline"><div class="wrap"><span>한국방송통신전파진흥원 <b>부산본부</b></span><span id="today"></span></div></div>
@@ -261,7 +280,32 @@ function campaignPair(items){if(items.length===1&&items[0].campaignId==='campaig
   function campaignCards(items){return items.map(card).join('');}
   function photoDetail(c){const p=['cards','photo'].includes(c.format)?{url:c.url,label:c.title}:campaignPhoto(c);if(!p)return;showDialog(p.label||c.title,`${['pdf','ppt'].includes(c.sourceFormat)?mediaPreview(p.url,c.sourceFormat,p.label):`<figure class="campaign-enlarged"><img src="${esc(imageUrl(p.url,2000))}" alt="${esc(p.label||c.title)}"></figure>`}<div class="detail-links">${link(p.url,c.format==='cards'?'원본 카드뉴스 열기 ↗':'원본 교육자료 열기 ↗')}</div>`);}
   function art(c){if(c.locked||c.hidePreview||c.visibility==='password'||c.visibility==='staff')return `<div class="art ${c.locked?'locked-art':'designed-art'}"><span class="art-label">${esc(categoryName(c.categoryId))}</span><span class="poster-format">${esc(formats[c.format]||'자료')}</span>${icon(c.locked?'lock':c.format==='video'?'book':'file')}</div>`;const cat=c.categoryId;const cls=cat==='ai'?'ai':cat==='docs'?'docs':cat==='marine'?'marine':cat==='season'?'season':'';const name=cat==='ai'?'ai':cat==='docs'?'file':cat==='marine'?'ship':cat==='season'?'weather':'check';const thumbnail=c.locked?'':(['cards','photo','video'].includes(c.format)?imageUrl(c.thumbnail||c.url):safeUrl(c.thumbnail));return thumbnail?`<div class="asset-cover ${c.format==='video'?'video':''}"><img class="thumb" src="${esc(thumbnail)}" alt="" loading="lazy" referrerpolicy="no-referrer"></div>`:`<div class="art ${cls}"><span class="art-label">${esc(categoryName(cat))}</span><span class="art-title">${esc(c.title)}</span>${icon(name)}${state.data.demo?'<span class="sample-tag">구성 예시</span>':''}</div>`;}
-  function card(c){const locked=!!c.locked,access=c.visibility==='password'?'비밀번호':c.visibility==='staff'?'허용 계정':'';return `<article class="content-card ${locked?'is-locked':''}"><button class="card-hit" data-content="${esc(c.id)}" aria-label="${esc(c.title)} ${locked?'열람':'상세보기'}">${art(c)}<div class="card-copy"><div class="tags"><span class="format">${esc(formats[c.format]||'자료')}${c.format==='cards'&&['pdf','ppt'].includes(c.sourceFormat)?' · '+c.sourceFormat.toUpperCase():''}</span><span>${esc(categoryName(c.categoryId))}</span>${access?`<span class="access-tag">${icon(locked?'lock':'check')}${esc(access)}</span>`:''}</div><h3>${esc(c.title)}</h3>${c.summary?`<p>${esc(c.summary)}</p>`:''}<div class="card-bottom"><span>${esc(c.date||'등록 자료')}</span><span>${locked?'잠금 해제':c.format==='video'?'영상 보기':'자료 열기'} ↗</span></div></div></button>${window.KCA_AUTH?.session?.role==='admin'&&!c.parentId?`<button class="catalog-edit" data-edit-content="${esc(c.id)}">내용·열람 설정 수정</button>`:''}</article>`;}
+  function issueCard(c){
+    const [year,m]=c.date.split('-'),month=Number(m),locked=!!c.locked;
+    const colors=[['#276e88','#85cdd0'],['#236784','#e5b694'],['#19588b','#92bbdc'],['#126d73','#88cbc1'],['#445987','#eab49b']][month%5];
+    const title=c.title.replace(/^\d{1,2}월\s*(?:부산본부\s*)?카드뉴스\s*(?:·\s*)?/,'')||'이달의 주요 소식';
+    const towers=[ [160,24,7],[169,30,6],[177,22,11],[193,36,7],[203,44,9],[215,31,9],[346,38,10],[358,65,9],[369,53,7],[378,74,11],[391,51,9] ];
+    const scene=`<svg viewBox="0 0 400 167" preserveAspectRatio="none" aria-hidden="true">
+      <circle cx="302" cy="57" r="32" fill="#fff3cf" opacity=".14"/><circle cx="302" cy="57" r="24" fill="#ffedc1"/>
+      <path fill="#153e59" opacity=".32" d="M88 123L183 87 202 92 249 69 266 82 280 78 317 98 386 59 400 67V130H88Z"/>
+      <path fill="#14364c" opacity=".65" d="M0 120Q58 104 104 110T197 100Q238 81 287 109T400 84V136H0Z"/>
+      <g fill="#10374d">${towers.map(([x,h,w])=>`<path d="M${x} 126v-${h}h${w}v${h}z"/><path d="M${x+3} ${130-h}V121" stroke="#f8da93" stroke-dasharray="2 5" opacity=".7"/>`).join('')}</g>
+      <path fill="#106079" d="M0 126H400V167H0Z"/><path fill="#0a475f" d="M0 125Q120 148 239 137T400 139V167H0Z"/>
+      <path fill="#092f49" d="M0 119Q51 116 125 141T290 153T400 154V167H0Z"/>
+      <g fill="none" stroke="#f6d494" stroke-linecap="round" opacity=".78"><path d="M287 129h30m-36 4h23m4 0h14m-26 5h18m-27 4h13m1 6h12m-21 7h9"/></g>
+      <g fill="none" stroke="#9ce0e0" opacity=".5"><path d="M128 133h32m3 3h16m-91-6h41m63 23h41m20-7h26m-94-4h19m125 4h21m-111 13h18m98-25h29m-18 16h32"/></g>
+      <g stroke="#c2eeec" fill="none">
+      <path d="M120 114Q186 106 230 56Q282 139 337 44Q362 88 400 92" stroke-width="1.65"/>
+      ${Array.from({length:12},(_,i)=>{const t=(i+1)/13,x=230+104*t+3*t*t,y=56+166*t-178*t*t;return `<path d="M${x} ${y}V${114-(x-120)*.046}" stroke-width=".8" opacity=".83"/>`}).join('')}
+      <path d="M162 104v8m12-13v12m12-18v18m11-26v25m11-33v33m11-43v42m129-48v42m10-30v30m11-22v21m12-15v15m10-12v11" opacity=".78"/>
+      <path d="M226 131l2-77h5l2 77m96 1 3-90h6l3 90" stroke-width="3"/><path d="M228 66h5m-6 9h7m100-20h6m-7 10h8" stroke-width="2"/>
+      <path d="M120 115L400 101" stroke="#092f49" stroke-width="6"/><path d="M120 113L400 99" stroke="#d4f5ed" stroke-width="2"/><path d="M120 115L400 101" stroke="#ffd48c" stroke-width="1.7" stroke-dasharray="2 5"/>
+      <path d="M179 125v-12m96-5v19m93-24v24" stroke="#9bc6ce" stroke-width="3"/>
+      <path d="M174 45q4-2 8 2 2-5 8-5m6-12q3-1 6 2 2-4 6-4" stroke-width="1.5" stroke-linecap="round"/></g>
+      <path fill="#163449" d="M222 128h17v5h-17zm105 0h20v6h-20z"/></svg>`;
+    return `<article class="content-card issue"><button class="card-hit" data-content="${esc(c.id)}" aria-label="${esc(c.title)} ${locked?'열람':'상세보기'}"><div class="issue-cover" style="--sky:${colors[0]};--light:${colors[1]}">${scene}<span class="edition"><b>${year}</b> · 부산본부 카드뉴스</span><span class="month"><b>${month}</b>월호</span></div><div class="issue-info"><strong class="issue-title">${esc(title)}</strong><div class="issue-foot"><span class="issue-state">${icon(locked?'lock':'check')}${locked?'직원 전용':'열람 가능'}</span><span class="issue-action">${locked?'열람번호 입력':'카드뉴스 보기'}<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11m-5-5 5 5-5 5"/></svg></span></div></div></button>${window.KCA_AUTH?.session?.role==='admin'? `<button class="catalog-edit" data-edit-content="${esc(c.id)}">내용·열람 설정 수정</button>`:''}</article>`;
+  }
+  function card(c){if(c.visibility==='password'&&c.format==='cards'&&!c.campaignId&&/^\d{4}-(0[1-9]|1[0-2])$/.test(c.date))return issueCard(c);const locked=!!c.locked,access=c.visibility==='password'?'비밀번호':c.visibility==='staff'?'허용 계정':'';return `<article class="content-card ${locked?'is-locked':''}"><button class="card-hit" data-content="${esc(c.id)}" aria-label="${esc(c.title)} ${locked?'열람':'상세보기'}">${art(c)}<div class="card-copy"><div class="tags"><span class="format">${esc(formats[c.format]||'자료')}${c.format==='cards'&&['pdf','ppt'].includes(c.sourceFormat)?' · '+c.sourceFormat.toUpperCase():''}</span><span>${esc(categoryName(c.categoryId))}</span>${access?`<span class="access-tag">${icon(locked?'lock':'check')}${esc(access)}</span>`:''}</div><h3>${esc(c.title)}</h3>${c.summary?`<p>${esc(c.summary)}</p>`:''}<div class="card-bottom"><span>${esc(c.date||'등록 자료')}</span><span>${locked?'잠금 해제':c.format==='video'?'영상 보기':'자료 열기'} ↗</span></div></div></button>${window.KCA_AUTH?.session?.role==='admin'&&!c.parentId?`<button class="catalog-edit" data-edit-content="${esc(c.id)}">내용·열람 설정 수정</button>`:''}</article>`;}
   function cards(a){return a.length?a.map(card).join(''):'<div class="empty"><h3>조건에 맞는 자료가 없습니다.</h3><p>검색어와 분류를 바꿔보세요.</p><button data-action="clear">필터 초기화</button></div>';}
   const lockPanel=()=>`<div class="lock-panel">${icon('lock')}<div><strong>교육·업무 자료실</strong><p>모든 자료를 함께 찾고, 보호 자료만 잠금을 해제하세요.</p></div><button data-route="library">자료실 열기 ↗</button></div>`;
   function recentPreviews(){const rows=catalog().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))),photo=rows.find(c=>c.format==='cards'&&!c.campaignId),video=rows.find(c=>c.format==='video'&&!c.campaignId&&c.visibility==='public');return `<section class="section"><div class="section-head"><div><span class="eyebrow">LATEST UPDATES</span><h2>최근 카드뉴스 · 영상</h2></div><button class="text-button" data-route="library">자료 모아보기 ↗</button></div><div class="latest-news-grid">${photo?photo.locked?card(photo):`<button class="latest-news" data-content="${esc(photo.id)}">${photo.hidePreview?art(photo):`<img src="${esc(imageUrl(photo.thumbnail||photo.url))}" alt="${esc(photo.title)}" loading="lazy">`}<div class="news-copy"><span class="news-label">카드뉴스 · 크게 보기</span><strong>${esc(photo.title)}</strong></div></button>`:'<div class="empty">새 카드뉴스를 등록하면 여기에 표시됩니다.</div>'}${video?`<article class="latest-news video"><div class="home-video-preview">${video.hidePreview?`<button class="cover-play" data-content="${esc(video.id)}" aria-label="${esc(video.title)} 열기">${art(video)}<span>▶ 영상 열기</span></button>`:mediaPreview(video.url,'video',video.title).replace('loading="eager"','loading="lazy"')}</div><div class="news-copy"><span class="news-label">영상 · ${esc(video.duration||'바로 보기')}</span><h3>${esc(video.title)}</h3><button class="text-button" data-content="${esc(video.id)}">영상 열기 ↗</button></div></article>`:'<div class="empty">공개 교육영상을 등록하면 여기에 표시됩니다.</div>'}</div></section>`;}
