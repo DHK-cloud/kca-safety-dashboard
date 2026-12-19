@@ -97,7 +97,6 @@
 </style><style>
 #readerDisplay{min-width:0;max-width:100%;margin-top:8px}
 #readerDisplay progress{width:100%;accent-color:#08755f}
-.loadState{padding:14px 0;color:#274b55}
 .pageTools{display:flex;align-items:center;gap:6px;justify-content:space-between;padding:5px 0 9px;font-size:13px;font-weight:700}
 .pageTools button{border:1px solid #c8dfdb;background:#edf8f5;color:#13544d;border-radius:9px;min-height:40px;padding:0 12px;cursor:pointer}
 .pageTools button:disabled{opacity:.45}
@@ -114,6 +113,207 @@
 #detail:has(#readerDisplay) .detail-title{font-size:15px}
 .pageTools button{padding:0 9px;font-size:13px}.pageScroll{max-height:calc(94dvh - 185px);scrollbar-gutter:auto}}
 @media(max-height:500px){.pageScroll{max-height:68dvh}.pageTools{position:sticky;top:0;z-index:1;background:white}#detail:has(#readerDisplay) .detail-title,.readerTip{display:none}#detail:has(#readerDisplay){padding:6px 12px}}
+/* 홈과 자료실 */
+:root{--ink:#113648;--paper:#f4f8f9;--line:#dfe8e9;--muted:#546d78;--teal:#087567;--mint:#e4f5ef}
+.topline{background:#0b3145}
+.header{box-shadow:0 2px 12px #14374406}
+.header-row{min-height:82px}
+#nav a{padding:27px 0 24px}
+@media(max-width:850px){#nav a{padding:12px 0}}
+.brand strong{line-height:1.22}.brand small{font-size:11px;color:#526a76}
+#nav a{font-weight:700}
+#nav a:hover{color:var(--teal)}
+.staff-link{background:#0e4354;border-radius:12px;min-height:42px;display:flex;align-items:center;gap:7px;font-size:13px}
+.staff-link:hover{background:#07685e}
+.staff-link svg{width:16px;height:16px}
+.menu-toggle{color:var(--ink);min-height:40px;width:40px;padding:0;border-radius:12px}
+.menu-toggle svg{display:block;margin:auto;width:21px;height:21px}
+.menu-toggle[aria-expanded=true]{background:#e7f5f0;color:var(--teal)}
+#connection:not(.connection-error){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0}
+.report-launcher{margin-top:22px;box-shadow:0 7px 22px #05344a10}
+.launcher-intro{position:relative;isolation:isolate}
+.launcher-intro .coast{z-index:-1;width:clamp(280px,27vw,375px);right:-48px;bottom:-40px;
+  mask-image:linear-gradient(90deg,transparent,#000 50%,#000 80%,transparent)}
+.launcher-intro h1{line-height:1.32;letter-spacing:-.055em;text-shadow:0 2px 6px #092c3b30}
+.launcher-intro .eyebrow{color:#a0eddb}
+.launcher-intro p{font-size:13px;line-height:1.65;color:#d7edea;margin:0}
+.report-entry{border-radius:18px}
+.report-entry strong{line-height:1.35}
+.report-entry em{font-size:12px;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.report-entry.danger{background:#fff2eb}
+.report-entry .entry-icon{color:#097363;background:#dcf4ec}
+.home-weather{margin-top:16px}
+.home-weather-prompt{background:#e8f4f3;border-color:#d5e9e6;border-radius:16px;align-items:center}
+.home-weather-prompt .outline-btn{border-radius:10px;min-height:40px;color:#125b56;font-weight:700}
+#homeLocationStatus{font-size:12px;margin:7px 4px;color:var(--muted);word-break:keep-all}
+#homeLocationStatus:empty{display:none}
+.quick,.content-card,.filters,.topic{box-shadow:0 3px 10px #0b364604;border-color:#dbe7e9}
+.quick{border-radius:17px;min-height:88px}
+.quick .icon-box{color:#087567}
+.quick[data-action=weather] .icon-box{color:#2363a4;background:#e7f2fc}
+.quick[data-action=videos] .icon-box{color:#5c4cad;background:#eeecfd}
+.quick strong{font-size:15px;letter-spacing:-.03em}
+.quick small{font-size:12px}
+.catalog-title{padding:28px 0 20px;gap:10px}
+.catalog-title h1{line-height:1.3;margin:7px 0;letter-spacing:-.05em}
+.catalog-title p{word-break:keep-all}
+.catalog-emblem{border-radius:20px;transform:none;background:#ddf3ee}
+.catalog-toolbar{background:#e8f5f2;color:#295d5c;border:1px solid #d4eae6;border-radius:16px;margin-bottom:14px}
+.catalog-toolbar>span{display:flex;align-items:center;gap:8px;font-size:14px}
+.catalog-toolbar>span svg{width:17px;height:17px;flex:none}
+.catalog-toolbar [data-action=staff]{background:#0b7566;color:white;border:0;font-weight:700;border-radius:10px;min-height:39px}
+.filters{border-radius:18px;margin-bottom:17px}
+.filter-row{gap:10px;margin-bottom:14px}
+.search .icon{position:absolute;top:50%;left:14px;transform:translateY(-50%);width:19px;height:19px;color:#657d88;pointer-events:none}
+.search #search{padding:11px 10px 11px 42px;background:#f6f9fa;border:1px solid #dce7ea;font-size:15px;border-radius:11px}
+.search #search:focus{background:white;border-color:var(--teal);outline:3px solid #0f826b16}
+.results-line{font-size:13px;font-weight:600;color:#536b76}
+.results-line span:last-child{font-size:12px;font-weight:400}
+.content-card,.issue{border-radius:17px}
+.pageTools button{border-radius:11px;min-width:58px;font-weight:700}
+.pageTools button:nth-of-type(2):enabled{background:#087566;color:white;border-color:#087566}
+.pageTools span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pageScroll{border-radius:10px;background:#e5edef}
+@media(min-width:1001px){
+  .report-launcher{grid-template-columns:1.13fr 1.5fr}
+  .report-entry{padding:23px 18px;column-gap:13px}
+  #nav a{font-size:14px}
+}
+@media(min-width:1001px) and (max-width:1210px){
+  .report-entry{padding:22px 14px;grid-template-columns:37px 1fr;gap:10px}
+  .report-entry .entry-icon{width:37px;height:40px}
+  .report-entry strong{font-size:19px}
+  .report-entry em{font-size:11px}
+}
+@media(min-width:701px) and (max-width:1000px){
+  .report-launcher{grid-template-columns:1fr;gap:20px;padding:24px}
+  .launcher-intro .coast{width:320px;right:-26px;bottom:-26px}
+  .report-entry{min-height:128px}
+  .quick-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:1000px){
+  .launcher-intro .coast{mask-image:linear-gradient(90deg,transparent,#000 55%),linear-gradient(0deg,transparent,#000 18%);mask-composite:intersect}
+  .report-entry strong{font-size:20px}
+}
+@media(max-width:900px){
+  .header-row{min-height:72px}
+  .catalog-toolbar{gap:9px}
+  .catalog-toolbar>div{gap:12px}
+}
+@media(max-width:700px){
+  .header-row{min-height:66px;gap:8px}
+  .brand img{width:37px;height:37px}.brand small{font-size:9px;margin-top:2px}.brand-tag{line-height:1}
+  .staff-link{min-height:40px;gap:5px;font-size:12px;padding:8px 11px}
+  .report-launcher{margin-top:14px;border-radius:22px;padding:20px 16px 16px;gap:22px}
+  .launcher-intro{padding-left:4px}
+  .launcher-intro .coast{width:min(66vw,295px);right:-17px;bottom:-36px}
+  .launcher-intro h1{font-size:clamp(23px,7vw,31px);margin:8px 0 10px}
+  .launcher-intro p{font-size:11px;color:#e0f4ef}
+  .report-entry{min-height:68px;border-radius:14px}
+  .report-entry strong{font-size:16px}
+  .home-weather{margin:12px 0}
+  .home-weather-prompt{padding:13px 14px;gap:9px}
+  .home-weather-prompt span{font-size:12px;margin-top:3px;line-height:1.5;word-break:keep-all}
+  .home-weather-prompt .outline-btn{font-size:12px;padding:9px 11px;white-space:nowrap}
+  .quick-grid{margin-top:13px;gap:10px}
+  .quick{padding:13px 10px;gap:8px;min-height:82px;border-radius:15px}
+  .quick .icon-box{width:34px;height:36px}
+  .quick strong{font-size:14px}
+  .quick small{font-size:10px;line-height:1.5;word-break:keep-all}
+  .catalog-title{padding:20px 1px 16px}
+  .catalog-title h1{font-size:25px;margin:3px 0 5px}
+  .catalog-title p{font-size:13px}
+  .catalog-emblem{width:48px;height:48px;border-radius:15px}
+  .catalog-toolbar{padding:12px 14px;gap:9px;margin-bottom:12px}
+  .catalog-toolbar>span{font-size:13px}
+  .catalog-toolbar>div{gap:16px}
+  .catalog-toolbar button{min-height:38px}
+  .filters{padding:13px;margin-bottom:14px}
+  .filter-row{margin-bottom:11px}
+  .search #search{font-size:16px;padding-block:9px}
+  .chips{gap:6px}
+  .filters .chip{font-size:12px;min-height:35px;padding:6px 11px}
+  .section{margin-top:30px}
+}
+@media(max-width:360px){
+  .header-row{gap:6px}.brand-tag{display:none}.brand strong{font-size:21px}.brand small{font-size:8px}
+  .staff-link{padding:8px}.staff-link svg{width:14px}
+  .launcher-intro p{font-size:10px}.report-entry strong{font-size:14px}
+  .quick{padding:11px 8px;gap:6px}.quick .icon-box{width:28px;height:32px}
+  .quick strong{font-size:13px}.quick small{font-size:10px}
+  .pageTools{gap:4px}.pageTools button{font-size:12px;padding:0 7px;min-width:48px}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .report-entry,.quick,.content-card,.topic{transition:transform .18s ease,box-shadow .18s ease}
+  .report-entry:hover,.quick:hover,.content-card:hover,.topic:hover{transform:translateY(-3px);box-shadow:0 8px 20px #10384712}
+}
+/* 자료 열람 */
+#detail:has(.reader-sheet){
+  width:min(430px,calc(100vw - 28px));max-width:none;max-height:94vh;max-height:94dvh;
+  border-radius:24px;padding:0;background:white;box-shadow:0 24px 75px #05283c52;
+  overscroll-behavior:contain;scrollbar-width:thin;outline:none
+}
+#detail:has(.reader-sheet)::backdrop{background:#052637a8;backdrop-filter:blur(5px)}
+#detail:has(.reader-sheet) .dialog-top{z-index:2;position:absolute;inset:14px 14px auto 26px;color:white}
+#detail:has(.reader-sheet) #detailType{color:#aff2dd;font-size:11px;font-weight:700;letter-spacing:.085em}
+#detail:has(.reader-sheet) #closeDetail{width:36px;height:36px;background:#072c4170;color:white;border:1px solid #ffffff47;display:grid;place-content:center;font:25px/1 system-ui;border-radius:50%}
+#detail:has(.reader-sheet) #closeDetail:hover{background:#062f46}
+#detail:has(.reader-sheet) .detail-title{display:none}
+#readerDisplay:has(.reader-sheet){margin:0}
+.reader-sky,.report-launcher{position:relative;overflow:hidden;background:linear-gradient(113deg,#092e44 0%,#104961 48%,#168381)}
+.coast{position:absolute;pointer-events:none;right:0;bottom:0;width:100%;height:auto;mask-image:linear-gradient(90deg,transparent,#000 39%)}
+.reader-sky{height:128px;display:flex;align-items:center;padding:16px 26px 0}
+.reader-sky .coast{width:220px}
+.reader-sky h2{margin:0;color:white;position:relative;font-size:25px;letter-spacing:-.045em;line-height:1.3}
+.reader-inner{padding:22px 26px 18px;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}
+.reader-subject{display:flex;align-items:center;gap:10px;color:#153d50;font-weight:700;line-height:1.5;margin:0 0 18px;padding:0 0 16px;border-bottom:1px solid #e4ecef}
+.reader-subject .icon{flex:none;color:#107565;width:20px;height:20px}
+#readerUnlockForm label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+.reader-field{position:relative;display:flex;align-items:center}
+.reader-field .icon{position:absolute;left:15px;color:#53807f;width:20px;height:20px;pointer-events:none}
+#readerNumber{display:block;width:100%;min-width:0;min-height:52px;border:1px solid #c8d9dc;border-radius:13px;background:#f9fbfc;color:#103949;font-size:18px;letter-spacing:.22em;padding:11px 14px 11px 46px;outline:none}
+#readerNumber::placeholder{font-size:15px;letter-spacing:-.02em;color:#6b7f87}
+#readerNumber:focus{border-color:#108673;box-shadow:0 0 0 3px #1287791a;background:white}
+#readerNumber[aria-invalid]{border-color:#c14d2b;box-shadow:0 0 0 3px #c14d2b12}
+#readerFeedback{color:#ac3c1b;font-size:13px;margin:9px 0 0}
+#readerFeedback:empty{display:none}
+.reader-primary,.reader-alt{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:700;border:0;cursor:pointer}
+.reader-primary{min-height:50px;background:#087565;color:white;font-size:16px;border-radius:13px;width:100%;margin:18px 0 4px;box-shadow:0 4px 10px #0b6b5a1c}
+.reader-primary:hover{background:#065e53}
+.reader-primary .icon{width:19px;height:19px}
+.reader-alt{margin:9px auto -6px;background:none;color:#47636f;min-height:40px;font-size:13px}
+.reader-alt:hover{text-decoration:underline}
+.reader-alt .icon{width:15px;height:15px}
+.reader-wait{display:flex;align-items:center;text-align:center;flex-direction:column;justify-content:center;min-height:192px;padding:6px 0 12px}
+.wait-mark{display:grid;place-items:center;position:relative;width:60px;height:60px;border-radius:50%;background:#ebf7f3;color:#087464}
+.wait-mark .icon{width:26px;height:26px}
+.wait-mark:after{content:'';position:absolute;inset:-4px;border:3px solid #d6ede9;border-right-color:#138978;border-top-color:#138978;border-radius:50%;animation:reader-turn 1s linear infinite}
+.reader-wait strong{font-size:19px;letter-spacing:-.045em;margin:20px 0 5px}
+.reader-wait span{color:#516c76;font-size:13px;text-wrap:balance}
+.reader-wait progress:indeterminate{display:none}
+#readerDisplay .reader-wait progress[value]{appearance:none;border:0;border-radius:6px;overflow:hidden;margin-top:15px;height:6px;width:80%;background:#d7ece9}
+.reader-wait progress::-webkit-progress-bar{background:#d7ece9}
+.reader-wait progress::-webkit-progress-value{background:#108577}
+.reader-sheet:has(.reader-wait) .beacon-light{animation:beacon-pulse 2.4s ease-in-out infinite}
+@keyframes reader-turn{to{transform:rotate(360deg)}}
+@keyframes beacon-pulse{50%{opacity:.35}}
+@media(max-width:390px){
+  .reader-sky{height:116px;padding-left:20px}.reader-sky .coast{width:202px}
+  .reader-sky h2{font-size:22px}.reader-inner{padding:19px 20px 16px}
+  #detail:has(.reader-sheet) .dialog-top{left:20px;right:10px;top:10px}
+}
+@media(max-height:540px){
+  #detail:has(.reader-sheet){max-height:96dvh;border-radius:18px}
+  #detail:has(.reader-sheet) #detailType{display:none}
+  #detail:has(.reader-sheet) .dialog-top{top:9px;right:10px;justify-content:flex-end}
+  .reader-sky{height:66px;padding:0 20px}.reader-sky h2{font-size:20px}
+  .reader-sky .coast{width:190px;right:0;bottom:-39px}
+  .reader-inner{padding:12px 18px}.reader-subject{font-size:13px;margin-bottom:10px;padding-bottom:9px}
+  .reader-wait{min-height:150px}.reader-primary{margin:10px 0 0}.reader-alt{margin-top:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  .reader-sheet:has(.reader-wait) .beacon-light,.wait-mark:after{animation:none}
+}
 </style></head>
 <body>
   <a class="skip" href="#main">본문으로 이동</a>
@@ -121,8 +321,8 @@
   <header class="header"><div class="wrap header-row">
     <a class="brand" href="#home" aria-label="단디 · 부산본부 AI 업무지원 시스템 홈"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTgiIGZpbGw9IiMxMDNiNDgiLz48cGF0aCBkPSJNMzIgMTAgNDkgMTd2MTRjMCAxMi05IDIwLTE3IDI0LTgtNC0xNy0xMi0xNy0yNFYxN3oiIGZpbGw9IiM5ZGUxYzkiLz48cGF0aCBkPSJtMjQgMzEgNiA2IDEyLTEzIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMDNiNDgiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+Cg==" alt=""><span><strong>단디<span class="brand-tag">KCA BUSAN</span></strong><small>부산본부 AI 업무지원 시스템</small></span></a>
     <nav aria-label="주 메뉴" id="nav"><a href="#home">홈</a><a href="#report">안전점검</a><a href="#stop">작업중지권</a><a href="#campaign">캠페인</a><a href="#cards">카드뉴스</a><a href="#library">교육·자료</a></nav>
-    <button class="staff-link" data-action="staff">자료 열람 <span aria-hidden="true">↗</span></button>
-    <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    <button class="staff-link" data-action="staff"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>자료 열람</button>
+    <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   </div></header>
   <div class="status wrap" id="connection" role="status">자료 연결 상태를 확인하고 있습니다.</div>
   <main class="wrap" id="main" tabindex="-1"></main>
@@ -252,7 +452,41 @@ window.KCA_PUBLIC_BOOT={"schemaVersion":1,"demo":false,"settings":{"organization
   const $ = s => document.querySelector(s);
   const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const safeUrl = (s, hosts) => {try{const u=new URL(s);return u.protocol==='https:'&&(!hosts||hosts.includes(u.hostname))?u.href:'';}catch{return '';}};
+  const coast=`<svg class="coast" viewBox="0 0 300 180" aria-hidden="true" focusable="false">
+    <path fill="#a6e8e4" opacity=".25" d="M0 117 53 90l15 6 28-11 23 18 14-6 54 14 59-31 13 6 41-15v72H0Z"/>
+    <path fill="#14526a" d="m0 123 42-14 23 3 33-8 39 11 30-14 40 24 39-13 29-17 25 8v42H0Z"/>
+    <path fill="#0a4157" d="M8 127h36v-11h6v-9h6v20h3v-15h9v15h4V97h8v30h2v-23h10v23h6v-8h7v8h41v8H8Z"/>
+    <path stroke="#ffd18d" stroke-width="2" stroke-dasharray="2 4" d="M76 101v22m10-15v18m-23-10v10m-11-15v8"/>
+    <path fill="#278a9a" d="M0 128h300v52H0Z"/>
+    <path fill="#126982" d="M0 133q56-2 100 10t99-1l101-10v48H0Z"/>
+    <path fill="#0b465f" d="M0 142q91 28 161 14t139-7v31H0Z"/>
+    <g fill="none" stroke-linecap="round">
+      <path stroke="#ffdc95" stroke-width="2" d="M185 132h31m-35 4h20m5 0h12m-28 5h20m-28 6h13m0 6h11m-14 7h7"/>
+      <path stroke="#7fe0d8" opacity=".76" d="M28 134h36m10 0h15m42-2h26m-35 4h14m-59 6h29m-9 4h25m26 5h14m-43 10h45m-95 6h35m68 5h25m7-8h13m-163-8h16"/>
+      <path stroke="#e8ffff" stroke-width="2" d="M106 56q5-2 10 3 2-6 9-6m11-15q4-1 7 3 2-5 7-5"/>
+      <path stroke="#a2eae3" stroke-width="1.5" d="M83 36h6m-3-3v6m81 31h5m-2.5-2.5v5m89-20h6m-3-3v6m21-24h3m-1.5-1.5v3"/>
+    </g>
+    <g class="beacon-light" fill="#ffdd88"><path opacity=".16" d="M208 54 2 10v82l206-32 92 26V33Z"/><circle cx="208" cy="57" r="42" opacity=".10"/><circle cx="208" cy="57" r="30" opacity=".18"/><circle cx="208" cy="57" r="19" opacity=".32"/></g>
+    <g stroke="#092f48" stroke-linejoin="round">
+      <path stroke-width="2" d="M208 25v15"/><circle cx="208" cy="25" r="2.4" fill="#ffb771" stroke="none"/>
+      <path fill="#ff7956" d="m192 47 16-13 16 13Z"/><path fill="#ba483c" stroke="none" d="m208 35 5 11h9Z"/>
+      <path fill="#ffda75" stroke-width="2" d="M197 48h22v17h-22Z"/><path fill="#fffad0" stroke="none" d="M202 49h10v15h-10Z"/>
+      <path fill="#f4f7e9" d="M196 72h24l9 64h-42Z"/><path stroke="none" fill="#ff7650" d="M194.7 85h26.6l2.3 17h-31.2Z"/>
+      <path fill="#0a5876" stroke="none" opacity=".28" d="M210 72h10l9 64h-14Z"/>
+      <path fill="#0a3950" d="M204 75h4v6h-4zm-2 32h5v8h-5zm0 28v-10a5 5 0 0 1 10 0v10Z"/>
+      <path fill="none" stroke-width="1.6" d="M189 67v-6h38v6m-33-6v6m28-6v6"/>
+      <path fill="#0e3e53" d="M187 67h42l-3 5h-36Z"/>
+      <path fill="#faead1" d="M230 118h30v18h-30Z"/><path fill="#ff8551" d="m226 118 9-10h21l8 10Z"/>
+      <path d="M234 122h5v7h-5zm11 0h5v14h-5Z" fill="#14435a"/>
+    </g>
+    <path fill="#114254" d="m151 151 28-16 9-3h62l23-9 27-5v62H127Z"/>
+    <path fill="#19637a" d="m152 150 26-15 10-3h63l-28 7h-34l-10 10Z"/>
+    <path fill="#082f46" d="m99 180 39-14 23-1 15-11 28-4 15-8 36 2 23-14 22-2v52Z"/>
+    <path stroke="#76c7ce" stroke-linecap="round" fill="none" d="m122 158 26-3 15 2m-42 10h18m80-21 12 5 12-1"/>
+  </svg>`;
   const icons = {
+    play:'<rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="m10 9 5 3-5 3Z"/>',
+    search:'<circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/>',
     check:'<path d="M8 3h8l3 3v15H5V3z"/><path d="m8 12 2 2 5-5M8 18h7"/>',
     stop:'<path d="m8 2-6 6v8l6 6h8l6-6V8l-6-6z"/><path d="M12 7v7m0 3h.01"/>',
     book:'<path d="M12 5C8 2 3 3 3 3v16s5-1 9 2c4-3 9-2 9-2V3s-5-1-9 2zM12 5v16"/>',
@@ -282,10 +516,10 @@ window.KCA_PUBLIC_BOOT={"schemaVersion":1,"demo":false,"settings":{"organization
     loadPromise=(async()=>{try{
       let next;if(KCA_CONFIG.feedUrl){const url=safeUrl(KCA_CONFIG.feedUrl,['script.google.com']);if(!url)throw Error('잘못된 피드 주소');next=await feed(url);if(next.error)throw Error(next.error);}else{const r=await fetch('sample-data.json');if(!r.ok)throw Error();next=await r.json();}
       const changed=JSON.stringify(state.data)!==JSON.stringify(normalize(next));state.data=normalize(next);state.error='';
-      $('#connection').textContent='현장 점검과 교육자료를 한곳에서 이용하세요.';$('#connection').classList.add('live');
+      $('#connection').textContent='현장 점검과 교육자료를 한곳에서 이용하세요.';$('#connection').classList.remove('connection-error');$('#connection').classList.add('live');
       const route=(location.hash.slice(1)||'home').split('?')[0],editing=['report','stop','admin','staff','records','reading'].includes(route)||!!window.KCA_AUTH?.session||$('#detail').open||document.activeElement?.matches('input,textarea,select');
       if(changed&&!editing)render();
-    }catch(e){$('#connection').textContent='표시된 자료를 이용할 수 있습니다. 최신 목록 연결은 다시 확인해주세요.';}finally{loadPromise=null;}})();return loadPromise;
+    }catch(e){$('#connection').classList.add('connection-error');$('#connection').textContent='표시된 자료를 이용할 수 있습니다. 최신 목록 연결은 다시 확인해주세요.';}finally{loadPromise=null;}})();return loadPromise;
   }
   function categoryName(id){return state.data.categories.find(c=>c.id===id)?.name||'미분류';}
   function descendants(id){const out=new Set([id]);let changed=true;while(changed){changed=false;for(const c of state.data.categories){if(out.has(c.parentId)&&!out.has(c.id)){out.add(c.id);changed=true;}}}return out;}
@@ -331,15 +565,15 @@ function campaignPair(items){if(items.length===1&&items[0].campaignId==='campaig
   function recentPreviews(){const rows=catalog().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))),photo=rows.find(c=>c.format==='cards'&&!c.campaignId),video=rows.find(c=>c.format==='video'&&!c.campaignId&&c.visibility==='public');return `<section class="section"><div class="section-head"><div><span class="eyebrow">LATEST UPDATES</span><h2>최근 카드뉴스 · 영상</h2></div><button class="text-button" data-route="library">자료 모아보기 ↗</button></div><div class="latest-news-grid">${photo?photo.locked?card(photo):`<button class="latest-news" data-content="${esc(photo.id)}">${photo.hidePreview?art(photo):`<img src="${esc(imageUrl(photo.thumbnail||photo.url))}" alt="${esc(photo.title)}" loading="lazy">`}<div class="news-copy"><span class="news-label">카드뉴스 · 크게 보기</span><strong>${esc(photo.title)}</strong></div></button>`:'<div class="empty">새 카드뉴스를 등록하면 여기에 표시됩니다.</div>'}${video?`<article class="latest-news video"><div class="home-video-preview">${video.hidePreview?`<button class="cover-play" data-content="${esc(video.id)}" aria-label="${esc(video.title)} 열기">${art(video)}<span>▶ 영상 열기</span></button>`:mediaPreview(video.url,'video',video.title).replace('loading="eager"','loading="lazy"')}</div><div class="news-copy"><span class="news-label">영상 · ${esc(video.duration||'바로 보기')}</span><h3>${esc(video.title)}</h3><button class="text-button" data-content="${esc(video.id)}">영상 열기 ↗</button></div></article>`:'<div class="empty">공개 교육영상을 등록하면 여기에 표시됩니다.</div>'}</div></section>`;}
   function home(){
     const s=state.data.settings,c=state.data.campaigns.find(c=>c.id===s.featuredCampaignId)||state.data.campaigns[0];
-    return `<section class="report-launcher"><div class="launcher-intro"><span class="eyebrow">FIELD SAFETY · KCA</span><h1>현장에서는<br>안전이 먼저입니다.</h1><p>전국 현장 공통 점검 · 사계절 위험 확인<br>운영부서 <b>KCA 부산본부</b></p></div><div class="report-actions"><a class="report-entry" href="#report"><span class="entry-icon">${icon('check')}</span><span><small>SAFETY CHECK</small><strong>안전점검<span class="desktop-report-label"> 보고</span></strong><em>위치 확인 · 결과 선택 · 저장</em></span><b>↗</b></a><a class="report-entry danger" href="#stop"><span class="entry-icon">${icon('stop')}</span><span><small>STOP WORK</small><strong>작업중지권<span class="desktop-report-label"> 보고</span></strong><em>위험하면 먼저 중지·대피하고 보고하세요</em></span><b>↗</b></a></div></section>
+    return `<section class="report-launcher"><div class="launcher-intro">${coast}<span class="eyebrow">FIELD SAFETY · KCA</span><h1>현장에서는<br>안전이 먼저입니다.</h1><p>전국 현장 공통 점검 · 사계절 위험 확인<br>운영부서 <b>KCA 부산본부</b></p></div><div class="report-actions"><a class="report-entry" href="#report"><span class="entry-icon">${icon('check')}</span><span><small>SAFETY CHECK</small><strong>안전점검<span class="desktop-report-label"> 보고</span></strong><em>위치 확인 · 결과 선택 · 저장</em></span><b>↗</b></a><a class="report-entry danger" href="#stop"><span class="entry-icon">${icon('stop')}</span><span><small>STOP WORK</small><strong>작업중지권<span class="desktop-report-label"> 보고</span></strong><em>위험하면 먼저 중지·대피하고 보고하세요</em></span><b>↗</b></a></div></section>
 
-    <section id="homeWeather" class="home-weather" aria-label="내 위치 날씨"></section><div class="quick-grid"><button class="quick" data-route="safety"><span class="icon-box">${icon('book')}</span><span><strong>현장 안전 가이드</strong><small>옥상 · 철탑 · 선박 · 실내</small></span><span class="arrow">↗</span></button><button class="quick" data-action="weather"><span class="icon-box">${icon('weather')}</span><span><strong>기상 현황</strong><small>부산본부 관할 날씨</small></span><span class="arrow">↗</span></button><button class="quick" data-action="videos"><span class="icon-box">${icon('book')}</span><span><strong>교육영상</strong><small>Drive에서 재생</small></span><span class="arrow">↗</span></button><button class="quick" data-route="library"><span class="icon-box orange">${icon('ai')}</span><span><strong>교육·업무 자료</strong><small>카드뉴스 · PDF · PPT</small></span><span class="arrow">↗</span></button></div>
+    <section id="homeWeather" class="home-weather" aria-label="내 위치 날씨"></section><div class="quick-grid"><button class="quick" data-route="safety"><span class="icon-box">${icon('book')}</span><span><strong>현장 안전 가이드</strong><small>옥상 · 철탑 · 선박 · 실내</small></span><span class="arrow">↗</span></button><button class="quick" data-action="weather"><span class="icon-box">${icon('weather')}</span><span><strong>기상 현황</strong><small>부산본부 관할 날씨</small></span><span class="arrow">↗</span></button><button class="quick" data-action="videos"><span class="icon-box">${icon('play')}</span><span><strong>교육영상</strong><small>Drive에서 재생</small></span><span class="arrow">↗</span></button><button class="quick" data-route="library"><span class="icon-box orange">${icon('ai')}</span><span><strong>교육·업무 자료</strong><small>카드뉴스 · PDF · PPT</small></span><span class="arrow">↗</span></button></div>
     <section class="section"><div class="section-head"><div><span class="eyebrow">MONTHLY CAMPAIGN</span><h2>월간 안전캠페인</h2><p>${esc(c?.month||'')} · ${esc(c?.title||'함께 실천하는 안전')}</p></div><button class="text-button" data-route="campaign">캠페인 모아보기 ↗</button></div>${campaignPair(projectAssets(state.data.contents.filter(x=>x.campaignId===c?.id)))}</section>
     ${recentPreviews()}<section class="section"><div class="section-head"><div><span class="eyebrow">LEARNING & RESOURCES</span><h2>필요한 자료, 주제별로</h2></div><button class="text-button" data-route="library">전체 자료 ↗</button></div><div class="topic-grid">${state.data.categories.filter(c=>!c.parentId).map(c=>`<button class="topic" data-category="${esc(c.id)}"><span><strong>${esc(c.name)}</strong><small>관련 자료 모아보기</small></span><span>↗</span></button>`).join('')}</div>${lockPanel()}</section><div class="notice-line"><strong>안내</strong><span>${esc(s.notice||'보고는 Google 저장소에 기록됩니다. 작업중지 시 안전담당관에게 즉시 보고해 주세요.')}</span></div>`;
   }
   function lockedCards(limit,campaignOnly=false){let rows=(state.data.lockedContents||[]).filter(c=>(!campaignOnly||!!c.campaignId)&&(!state.campaign||c.campaignId===state.campaign)&&(state.category==='all'||descendants(state.category).has(c.categoryId))&&(state.format==='all'||c.format===state.format)&&String(c.title).toLowerCase().includes(state.search.toLowerCase())).sort((a,b)=>Number(a.order||0)-Number(b.order||0));if(limit)rows=rows.slice(0,limit);return rows.map(c=>`<article class="content-card"><div class="card-copy"><span class="format">${esc(formats[c.format])} · ${c.visibility==='password'?'비밀번호':'허용 계정'}</span><h3>${esc(c.title)}</h3><button data-action="staff" class="text-button">보호 자료 열기 ↗</button></div></article>`).join('');}
-  function library(){const isCards=state.route==='cards',session=window.KCA_AUTH?.session,reader=window.KCA_READER?.enabled;return `<div class="page-title catalog-title"><div><span class="eyebrow">${isCards?'CARD NEWS':'LEARNING & RESOURCES'}</span><h1>${isCards?'카드뉴스':'교육·업무 자료실'}</h1><p>${isCards?'핵심을 그림으로, 필요한 내용을 한눈에.':'안전교육 · AI 활용 · 실무 자료를 한곳에서 찾습니다.'}</p></div><span class="catalog-emblem">${icon(isCards?'file':'ai')}</span></div><div class="catalog-toolbar"><span>${session?'계정 열람 중':reader?'비밀번호 열람 중':'자료는 바로 열고, 보호 자료만 잠금을 해제하세요.'}</span><div>${session?'<button class="outline-btn" data-action="records">내 기록</button><button class="text-button" data-action="signout">로그아웃</button>':reader?'<button class="text-button" data-action="end-reader">열람 종료</button><button class="outline-btn" data-action="account">계정 로그인</button>':'<button class="outline-btn" data-action="staff">비밀번호 열람</button><button class="text-button" data-action="account">계정 로그인</button>'}${session?.role==='admin'?'<button class="primary" data-action="add-content">자료 추가 +</button>':''}</div></div><div class="filters"><div class="filter-row"><div class="search"><label class="sr-only" for="search">교육자료 검색</label><input id="search" type="search" placeholder="제목·주제·내용 검색" value="${esc(state.search)}"></div>${isCards?'':`<select id="format" aria-label="자료형식"><option value="all">모든 자료형식</option>${Object.entries(formats).map(([k,v])=>`<option value="${k}" ${state.format===k?'selected':''}>${v}</option>`).join('')}</select>`}<select id="sort" aria-label="정렬"><option value="date" ${state.sort==='date'?'selected':''}>자료일자 최신순</option></select></div><div class="chips"><button class="chip ${state.category==='all'?'active':''}" data-filter="all">전체</button>${state.data.categories.map(c=>`<button class="chip ${state.category===c.id?'active':''}" data-filter="${esc(c.id)}">${c.parentId?'↳ ':''}${esc(c.name)}</button>`).join('')}</div></div><div id="results">${resultsHtml()}</div>`;}
-  function resultsHtml(){const rows=list();return `<div class="results-line"><span>자료 ${rows.length}건</span><span>${state.data.demo?'구성 예시':''}</span></div><div class="card-grid">${cards(rows)}</div>`;}
+  function library(){const isCards=state.route==='cards',session=window.KCA_AUTH?.session,reader=window.KCA_READER?.enabled;return `<div class="page-title catalog-title"><div><span class="eyebrow">${isCards?'CARD NEWS':'LEARNING & RESOURCES'}</span><h1>${isCards?'카드뉴스':'교육·업무 자료실'}</h1><p>${isCards?'핵심을 그림으로, 필요한 내용을 한눈에.':'안전교육부터 AI 활용까지 한곳에서.'}</p></div><span class="catalog-emblem">${icon(isCards?'file':'ai')}</span></div><div class="catalog-toolbar"><span>${icon(session||reader?'check':'lock')}${session?'계정 열람 중':reader?'보호 자료 열람 중':'잠긴 자료만 열람번호가 필요합니다.'}</span><div>${session?'<button class="outline-btn" data-action="records">내 기록</button><button class="text-button" data-action="signout">로그아웃</button>':reader?'<button class="text-button" data-action="end-reader">열람 종료</button><button class="outline-btn" data-action="account">계정 로그인</button>':'<button class="outline-btn" data-action="staff">열람번호 입력</button><button class="text-button" data-action="account">계정 로그인</button>'}${session?.role==='admin'?'<button class="primary" data-action="add-content">자료 추가 +</button>':''}</div></div><div class="filters"><div class="filter-row"><div class="search">${icon('search')}<label class="sr-only" for="search">교육자료 검색</label><input id="search" type="search" placeholder="제목·주제·내용 검색" value="${esc(state.search)}"></div>${isCards?'':`<select id="format" aria-label="자료형식"><option value="all">모든 자료형식</option>${Object.entries(formats).map(([k,v])=>`<option value="${k}" ${state.format===k?'selected':''}>${v}</option>`).join('')}</select>`}</div><div class="chips"><button class="chip ${state.category==='all'?'active':''}" data-filter="all">전체</button>${state.data.categories.map(c=>`<button class="chip ${state.category===c.id?'active':''}" data-filter="${esc(c.id)}">${c.parentId?'↳ ':''}${esc(c.name)}</button>`).join('')}</div></div><div id="results">${resultsHtml()}</div>`;}
+  function resultsHtml(){const rows=list();return `<div class="results-line"><span>자료 ${rows.length}건</span><span>${state.data.demo?'구성 예시':'자료일자 최신순'}</span></div><div class="card-grid">${cards(rows)}</div>`;}
   function campaign(){const campaigns=[...new Map([...(state.data.campaigns||[]),...(state.privateData?.campaigns||[])].map(c=>[c.id,c])).values()].sort((a,b)=>String(b.month).localeCompare(a.month));const rows=catalog();return `<div class="page-title"><span class="eyebrow">MONTHLY CAMPAIGN</span><h1>월간 안전캠페인</h1><p>월별 캠페인 이미지와 안전교육영상을 함께 확인하세요.</p></div>${campaigns.map(c=>`<section class="campaign-month"><div class="campaign-month-head"><span class="month-badge">${esc(c.month)}</span><div><h2>${esc(c.title)}</h2></div></div>${campaignPair(rows.filter(x=>x.campaignId===c.id))}</section>`).join('')||'<div class="empty">등록된 캠페인이 없습니다.</div>'}`;}
   function safety(){return `<div class="page-title"><span class="eyebrow">FIELD SAFETY GUIDE</span><h1>현장 안전 가이드</h1><p>작업할 장소를 선택해 위험요인을 확인하세요. 현장별 작업 절차와 안전교육도 함께 따라야 합니다.</p></div><div class="manual-hero"><article>${icon('check')}<strong>출발 전</strong><p>건강·장비·보호구·차량과 날씨를 확인합니다.</p></article><article>${icon('roof')}<strong>현장에서</strong><p>출입·이동·추락·낙하물 위험과 대피 경로를 확인합니다.</p></article><article>${icon('stop')}<strong>위험할 때</strong><p>중지·대피하고 안전담당관에게 즉시 보고합니다. 위험 해소 전 재개하지 않습니다.</p></article></div><div class="manual-type-tabs">${Object.entries(KCA_SAFETY.sites).map(([k,v],i)=>`<button class="chip ${i===0?'active':''}" data-manual-site="${k}">${esc(v.name)}</button>`).join('')}</div><div class="manual-summary" id="manualSummary"></div>${manualClimate()}<details class="compact-details"><summary>공통 점검 12개 항목 보기</summary><ol class="manual-list">${KCA_SAFETY.checks.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></details><div class="callout"><div><h2>확인했으면 기록을 남겨주세요.</h2><p>주소를 확인하고 결과를 선택하면 됩니다.</p></div><a class="primary" href="#report">안전점검 보고 ↗</a></div>`;}
   function manualIllustration(k){
@@ -358,7 +592,7 @@ function campaignPair(items){if(items.length===1&&items[0].campaignId==='campaig
 
   function manualSite(k){const v=KCA_SAFETY.sites[k];$('#manualSummary').innerHTML=`<h2>${esc(v.name)}</h2><div class="manual-layout">${manualIllustration(k)}<div><ol class="manual-action-list">${v.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ol></div></div>`;document.querySelectorAll('[data-manual-site]').forEach(b=>b.classList.toggle('active',b.dataset.manualSite===k));}
   function render(){if(!state.data)return;if(!$('#main').dataset.firstRenderMs)$('#main').dataset.firstRenderMs=Math.round(performance.now());let route=(location.hash.slice(1)||'home').split('?')[0];if(['staff','reading','learning'].includes(route))route='library';if(state.route!==route){state.category='all';state.format='all';state.search='';state.campaign='';state.route=route;}$('#nav').classList.remove('open');$('#menuToggle').setAttribute('aria-expanded','false');document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+route));if(['report','stop'].includes(route)){window.KCA_REPORTS?.render(route);return;}if(['admin','records'].includes(route)){window.KCA_MANAGEMENT?.render(route);return;}$('#main').innerHTML=(state.error?`<div class="error-banner">${esc(state.error)} <button data-action="retry">다시 연결</button></div>`:'')+({home,campaign,safety,library,cards:library}[route]||home)();if(['library','cards'].includes(route))bindFilters();if(['library','cards','campaign'].includes(route))refreshCatalog();if(route==='home')window.KCA_WEATHER?.home();if(route==='safety'){manualSite('roof');document.querySelectorAll('[data-manual-site]').forEach(b=>b.onclick=()=>manualSite(b.dataset.manualSite));}}
-  function bindFilters(){$('#search').addEventListener('input',e=>{state.search=e.target.value;updateResults();});$('#format')?.addEventListener('change',e=>{state.format=e.target.value;updateResults();});$('#sort').addEventListener('change',e=>{state.sort=e.target.value;updateResults();});}
+  function bindFilters(){$('#search').addEventListener('input',e=>{state.search=e.target.value;updateResults();});$('#format')?.addEventListener('change',e=>{state.format=e.target.value;updateResults();});}
   function updateResults(){if($('#results'))$('#results').innerHTML=resultsHtml();}
   function mediaPreview(url,format,label){
     const safe=safeUrl(url);if(!safe)return '';
@@ -408,7 +642,7 @@ function campaignPair(items){if(items.length===1&&items[0].campaignId==='campaig
   $('#menuToggle').addEventListener('click',()=>{const opened=$('#nav').classList.toggle('open');$('#menuToggle').setAttribute('aria-expanded',String(opened));});
   function weather(){return KCA_WEATHER.show();}
   function parseCsv(text){const rows=[];let row=[],cell='',quote=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(quote&&text[i+1]==='"'){cell+='"';i++;}else quote=!quote;}else if(c===','&&!quote){row.push(cell);cell='';}else if((c==='\n'||c==='\r')&&!quote){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(x=>x.trim()))rows.push(row);row=[];cell='';}else cell+=c;}row.push(cell);if(row.some(x=>x.trim()))rows.push(row);return rows;}
-  window.KCA_APP={esc,safeUrl,mediaPreview,attachmentControls,bindAttachmentPreview,icon,toast,showDialog,state,render,load,link,apiUrl,formats,parseCsv,projectAssets,catalog,refreshCatalog,invalidateCatalog,openContent};
+  window.KCA_APP={coast,esc,safeUrl,mediaPreview,attachmentControls,bindAttachmentPreview,icon,toast,showDialog,state,render,load,link,apiUrl,formats,parseCsv,projectAssets,catalog,refreshCatalog,invalidateCatalog,openContent};
   $('#today').textContent=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric',weekday:'short'}).format(new Date());
   window.addEventListener('hashchange',()=>{render();window.scrollTo({top:0,behavior:'instant'});});
   if(document.readyState==='complete')load();else window.addEventListener('DOMContentLoaded',load,{once:true});
@@ -440,7 +674,7 @@ function campaignPair(items){if(items.length===1&&items[0].campaignId==='campaig
   function distance(a,b){if(!a||!b)return Infinity;const rad=x=>x*Math.PI/180,lat=rad(b.latitude-a.latitude),lon=rad(b.longitude-a.longitude);const q=Math.sin(lat/2)**2+Math.cos(rad(a.latitude))*Math.cos(rad(b.latitude))*Math.sin(lon/2)**2;return 6371000*2*Math.atan2(Math.sqrt(q),Math.sqrt(1-q));}
   function resolvePosition(p){lastPosition=p;if(locationPromise)return locationPromise;if(locationState&&Date.now()-locationState.checkedAt<300000&&distance(lastResolvedCoords,p.coords)<500)return Promise.resolve(locationState);locationPromise=(async()=>{try{const j=await reverseAddress(p.coords.latitude,p.coords.longitude),a=j.address||{},address=(j.display_name||formatAddress(a,'')).replace(/^대한민국\s*/, '');if(!address)throw Error();lastResolvedCoords={latitude:p.coords.latitude,longitude:p.coords.longitude};locationState={address,weatherRegion:jurisdiction(a),accuracy:Math.round(p.coords.accuracy),checkedAt:Date.now()};window.dispatchEvent(new CustomEvent('kca:location',{detail:locationState}));updateHome();return locationState;}catch{throw Error('주소를 찾지 못했습니다. 직접 입력해 주세요.');}finally{locationPromise=null;}})();return locationPromise;}
   function gpsMessage(text){if($('#homeLocationStatus'))$('#homeLocationStatus').textContent=text;if($('#locationStatus'))$('#locationStatus').textContent=text;}
-  function start(force=false){if(force)gpsDenied=false;if(watchId!==null||gpsDenied||document.hidden||!navigator.geolocation)return;watchId=navigator.geolocation.watchPosition(p=>{resolvePosition(p).catch(e=>gpsMessage(e.message));},e=>{if(e.code===1){gpsDenied=true;stop();gpsMessage('위치 권한을 허용하면 자동으로 채웁니다. 직접 입력할 수도 있습니다.');}else gpsMessage('위치를 확인 중입니다. 주소를 직접 입력할 수도 있습니다.');},{enableHighAccuracy:false,timeout:10000,maximumAge:60000});}
+  function start(force=false){if(force)gpsDenied=false;if(watchId!==null||gpsDenied||document.hidden||!navigator.geolocation)return;watchId=navigator.geolocation.watchPosition(p=>{resolvePosition(p).catch(e=>gpsMessage(e.message));},e=>{if(e.code===1){gpsDenied=true;stop();gpsMessage($('#homeLocationStatus')?'위치 권한을 허용하면 지역 날씨가 표시됩니다.':'위치 권한을 허용하면 자동으로 채웁니다. 직접 입력할 수도 있습니다.');}else gpsMessage('위치를 확인 중입니다. 주소를 직접 입력할 수도 있습니다.');},{enableHighAccuracy:false,timeout:10000,maximumAge:60000});}
   function stop(){if(watchId!==null){navigator.geolocation?.clearWatch(watchId);watchId=null;}}
   function locate(){if(locationPromise)return locationPromise;if(locationState&&Date.now()-locationState.checkedAt<60000)return Promise.resolve(locationState);if(lastPosition&&Date.now()-Number(lastPosition.timestamp||0)<60000)return resolvePosition(lastPosition);return new Promise((resolve,reject)=>{if(!navigator.geolocation){reject(Error('주소를 직접 입력해 주세요.'));return;}navigator.geolocation.getCurrentPosition(p=>{gpsDenied=false;start();resolvePosition(p).then(resolve,reject);},()=>reject(Error('위치 권한을 허용하거나 주소를 직접 입력해 주세요.')),{enableHighAccuracy:true,timeout:10000,maximumAge:60000});});}
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
@@ -472,7 +706,7 @@ function campaignPair(items){if(items.length===1&&items[0].campaignId==='campaig
     const box=$('#homeWeather');if(!box)return;
     if(locationState&&!locationState.weatherRegion){box.hidden=true;box.innerHTML='';return;}
     box.hidden=false;
-    if(!locationState){box.innerHTML='<div class="home-weather-prompt"><div><strong>내 위치 날씨</strong><span>관할지역이면 해당 지역 예보를 보여드립니다.</span><small>주소 조회 · Google</small></div><button class="outline-btn" id="homeLocate">현재 위치 사용 ↗</button></div><p id="homeLocationStatus" role="status"></p>';$('#homeLocate').onclick=async()=>{const b=$('#homeLocate');b.disabled=true;$('#homeLocationStatus').textContent='현재 위치를 확인합니다…';try{await locate();}catch(e){if($('#homeLocationStatus'))$('#homeLocationStatus').textContent=e.message;if(b.isConnected)b.disabled=false;}};return;}
+    if(!locationState){box.innerHTML='<div class="home-weather-prompt"><div><strong>내 위치 날씨</strong><span>관할 지역의 예보를 확인하세요.</span><small>주소 조회 · Google</small></div><button class="outline-btn" id="homeLocate">현재 위치 사용 ↗</button></div><p id="homeLocationStatus" role="status"></p>';$('#homeLocate').onclick=async()=>{const b=$('#homeLocate');b.disabled=true;$('#homeLocationStatus').textContent='현재 위치를 확인합니다…';try{await locate();}catch(e){if($('#homeLocationStatus'))$('#homeLocationStatus').textContent=e.message;if(b.isConnected)b.disabled=false;}};return;}
     box.innerHTML='<p>내 위치 날씨를 읽고 있습니다…</p>';try{const d=await load(),r=d.items.find(r=>r.region===locationState.weatherRegion);if(!box.isConnected)return;if(!r){box.hidden=true;return;}box.innerHTML=`<div class="home-weather-row">${card(r,true)}<div class="home-weather-meta">${timeInfo(d)}<button class="text-button" id="homeWeatherAll">관할지역 전체 ↗</button></div></div>`;$('#homeWeatherAll').onclick=show;}catch{if(box.isConnected)box.innerHTML='<p>내 위치 기상자료를 읽지 못했습니다.</p>';}
   }
   function home(){updateHome();start();load().catch(()=>{});}
@@ -500,10 +734,74 @@ function campaignPair(items){if(items.length===1&&items[0].campaignId==='campaig
     return result.data;
   }
   function frameRpc(action,payload){return new Promise((resolve,reject)=>{if(!A().apiUrl()){reject(Error('실제 저장 연결 전입니다.'));return;}const nonce=crypto.randomUUID(),frame=document.createElement('iframe'),form=document.createElement('form'),input=document.createElement('textarea');frame.name='reader_'+nonce.replaceAll('-','');frame.hidden=true;frame.title='보호 자료 열람 응답';form.method='POST';form.action=A().apiUrl();form.target=frame.name;form.hidden=true;input.name='payload';input.value=JSON.stringify({nonce,origin:location.origin,action,data:payload});form.append(input);document.body.append(frame,form);let timer;const done=(err,v)=>{clearTimeout(timer);window.removeEventListener('message',receive);frame.remove();form.remove();err?reject(err):resolve(v);};const receive=e=>{let host;try{host=new URL(e.origin).hostname;}catch{return;}if(host!=='script.google.com'&&!host.endsWith('.googleusercontent.com'))return;if(e.data?.type!=='KCA_RPC_RESULT'||e.data.nonce!==nonce)return;const r=e.data.result;r?.ok?done(null,r.data):done(Error(r?.error||'열람을 확인하지 못했습니다.'));};window.addEventListener('message',receive);timer=setTimeout(()=>done(Error('열람 응답을 확인하지 못했습니다.')),60000);form.submit();});}
-  async function authorize(password,openId){const r=await rpc('unlockReader',{password,openId});forgetPdfs();firstPart=r.first?{id:openId,part:r.first}:null;readerToken=r.token;readerUntil=Date.now()+29*60000;data=r.data;dataAt=Date.now();A().invalidateCatalog();return true;}
+  async function authorize(password,openId,active=()=>true){const r=await rpc('unlockReader',{password,openId});if(!active())return false;forgetPdfs();firstPart=r.first?{id:openId,part:r.first}:null;readerToken=r.token;readerUntil=Date.now()+29*60000;data=r.data;dataAt=Date.now();A().invalidateCatalog();return true;}
   async function catalog(force=false){if(!readerToken||readerUntil<=Date.now()){end();throw Error('열람 시간이 끝났습니다. 다시 열어주세요.');}try{if(force||!data||Date.now()-dataAt>60000){data=await rpc('readerData',{token:readerToken});dataAt=Date.now();}return data;}catch(e){end();throw e;}}
   function end(){forgetPdfs();firstPart=null;readerToken='';readerUntil=0;data=null;dataAt=0;window.KCA_APP?.invalidateCatalog();}
-  function open(done=null,visibility='password',openId=''){const finish=async()=>{if(done)await done();else{location.hash='library';A().render();}};if(window.KCA_AUTH?.session){finish();return;}if(visibility!=='staff'&&readerToken&&readerUntil>Date.now()){finish();return;}A().showDialog(visibility==='staff'?'허용 계정 자료 열기':'보호 자료 열기',`<p>${visibility==='staff'?'이 자료는 허용 계정으로 로그인해야 열 수 있습니다.':'비밀번호로 잠금을 해제하면 같은 자료실에서 이어서 볼 수 있습니다.'}</p>${visibility==='staff'?'':`<form id="readerUnlockForm"><label class="block-label">열람 비밀번호<input type="password" name="password" required autocomplete="current-password" maxlength="128"></label><button type="submit" class="save-report">자료 잠금 해제</button><p id="readerFeedback" role="status"></p></form>`}<div class="detail-links"><button id="readerAccount" class="outline-btn">계정 로그인</button></div>`);$('#readerAccount').onclick=async()=>{$('#detail').close();try{await KCA_AUTH.ensureLogin();await finish();}catch(e){A().toast(e.message);}};if($('#readerUnlockForm'))$('#readerUnlockForm').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('[type=submit]');b.disabled=true;$('#readerFeedback').textContent=openId?'열람번호를 확인하고 자료를 불러오는 중입니다…':'열람번호 확인 중…';try{await authorize(f.elements.password.value,openId);f.elements.password.value='';if(!openId)$('#detail').close();await finish();}catch(err){if($('#readerFeedback'))$('#readerFeedback').textContent=err.message;if(b.isConnected)b.disabled=false;}};}
+  function waiting(text,hint){
+    return `<div class="reader-wait" role="status">
+      <div class="wait-mark">${A().icon('file')}</div>
+      <strong>${text}</strong><span>${hint}</span>
+      <progress aria-label="자료 불러오기"></progress>
+    </div>`;
+  }
+  function sheet(title,subject,body){
+    return `<section class="reader-sheet">
+      <div class="reader-sky">${A().coast}<h2>${title}</h2></div>
+      <div class="reader-inner">
+        ${subject?`<div class="reader-subject">${A().icon('file')}<span>${A().esc(subject)}</span></div>`:''}
+        ${body}
+      </div>
+    </section>`;
+  }
+  function open(done=null,visibility='password',openId=''){
+    const finish=async()=>{if(done)await done();else{location.hash='library';A().render();}};
+    if(window.KCA_AUTH?.session){finish();return;}
+    const staff=visibility==='staff';
+    if(!staff&&readerToken&&readerUntil>Date.now()){finish();return;}
+    const subject=openId?A().catalog().find(item=>item.id===openId)?.title:'';
+    const title=staff?'계정 전용 자료':'보호 자료 열람';
+    const form=staff?'<p>열람 권한이 있는 계정으로 로그인해 주세요.</p>':`
+      <form id="readerUnlockForm">
+        <label for="readerNumber">열람번호</label>
+        <div class="reader-field">${A().icon('lock')}<input id="readerNumber" name="password" type="password" required autocomplete="current-password" maxlength="128" enterkeyhint="go" placeholder="열람번호를 입력하세요" aria-describedby="readerFeedback"></div>
+        <p id="readerFeedback" role="alert"></p>
+        <button type="submit" class="reader-primary">${openId?'자료 열기':'열람 시작'}${A().icon('arrow')}</button>
+      </form>`;
+    A().showDialog(title,sheet(title,subject,`<div class="reader-entry">
+      ${form}
+      <button id="readerAccount" class="${staff?'reader-primary':'reader-alt'}" type="button">계정으로 로그인${A().icon('arrow')}</button>
+    </div>`));
+    const dialog=$('#detail');
+    $('#readerAccount').onclick=async()=>{dialog.close();try{await KCA_AUTH.ensureLogin();await finish();}catch(e){A().toast(e.message);}};
+    if(staff)return;
+    const f=$('#readerUnlockForm'),field=f.elements.password,feedback=$('#readerFeedback'),entry=f.parentElement;
+    const active=()=>dialog.open&&f.isConnected;
+    field.oninput=()=>{field.removeAttribute('aria-invalid');feedback.textContent='';};
+    dialog.addEventListener('close',()=>{field.value='';},{once:true});
+    f.onsubmit=async e=>{
+      e.preventDefault();
+      if(entry.hidden)return;
+      const password=field.value;
+      field.value='';field.blur();entry.hidden=true;
+      entry.insertAdjacentHTML('afterend',waiting(openId?'자료를 열고 있어요':'열람번호를 확인하고 있어요',openId?'열람번호를 확인한 뒤 자동으로 열립니다.':'잠시만 기다려 주세요.'));
+      const pending=entry.nextElementSibling;
+      const slow=setTimeout(()=>{if(active())pending.querySelector('span').textContent='응답이 늦어지고 있어요. 잠시만 더 기다려 주세요.';},6500);
+      try{
+        if(!await authorize(password,openId,active))return;
+        if(!openId)dialog.close();
+        await finish();
+      }catch(err){
+        if(!active())return;
+        pending.remove();entry.hidden=false;
+        if(err.message.includes('비밀번호가 다릅니다')){
+          field.setAttribute('aria-invalid','true');
+          feedback.textContent='열람번호가 맞지 않습니다. 다시 입력해 주세요.';
+        }else feedback.textContent=err.message;
+        field.focus();
+      }finally{clearTimeout(slow);}
+    };
+    field.focus({preventScroll:true});
+  }
   function render(){location.hash='library';A().render();}
   function passwordSettings(){A().showDialog('열람 비밀번호 설정·변경',`<form id="readerPasswordSettings"><p>숫자 4자리 또는 문자 4자 이상으로 설정하세요. 비밀번호 단계 자료에 공통으로 적용하며 변경하면 기존 열람은 종료됩니다.</p><label class="block-label">새 열람 비밀번호<input name="password" type="password" minlength="4" maxlength="128" required autocomplete="new-password"></label><label class="block-label">새 비밀번호 확인<input name="confirm" type="password" minlength="4" maxlength="128" required autocomplete="new-password"></label><button class="save-report" type="submit">비밀번호 변경 저장</button><p id="passwordSettingsStatus" role="status"></p></form>`);$('#readerPasswordSettings').onsubmit=async e=>{e.preventDefault();const f=e.target;if(f.elements.password.value!==f.elements.confirm.value){$('#passwordSettingsStatus').textContent='두 비밀번호가 다릅니다.';return;}const b=f.querySelector('[type=submit]');b.disabled=true;try{await KCA_AUTH.rpc('setViewerPassword',{password:f.elements.password.value,confirm:f.elements.confirm.value});f.elements.password.value='';f.elements.confirm.value='';end();$('#detail').close();A().toast('열람 비밀번호를 변경했습니다.');}catch(err){if($('#passwordSettingsStatus'))$('#passwordSettingsStatus').textContent=err.message;if(b.isConnected)b.disabled=false;}};}
   let firstPart=null, pdfEngine,clearTimer;
@@ -525,8 +823,9 @@ function campaignPair(items){if(items.length===1&&items[0].campaignId==='campaig
   }
   async function view(c){
     const dialog=$('#detail');
-    A().showDialog(c.title,'<div id="readerDisplay"><div class="loadState" role="status">자료를 불러오는 중입니다…</div><progress aria-label="받은 자료"></progress></div>');
-    const box=$('#readerDisplay'), msg=box.firstChild,bar=box.lastChild;
+    const title=c.visibility==='public'?'자료 열람':'보호 자료 열람';
+    A().showDialog(c.title,'<div id="readerDisplay">'+sheet(title,c.title,waiting('자료를 불러오고 있어요','잠시만 기다려 주세요.'))+'</div>');
+    const box=$('#readerDisplay'),msg=box.querySelector('.reader-wait strong'),hint=box.querySelector('.reader-wait span'),bar=box.querySelector('progress');
     let src,expiry,task,stopped=false,renderTask,resize;
     const valid=()=>!stopped&&dialog.open&&box.isConnected;
     function release(){
@@ -545,11 +844,11 @@ function campaignPair(items){if(items.length===1&&items[0].campaignId==='campaig
     function fail(e){
       if(!valid())return;
       release();
-      const label=document.createElement('p'),retry=document.createElement('button');
-      label.textContent=e.message||'자료를 열지 못했습니다.';
-      retry.className='outline-btn';retry.textContent='다시 시도';
+      box.innerHTML=sheet(title,c.title,'<p role="alert"></p><button class="reader-primary">다시 시도</button>');
+      const retry=box.querySelector('button');
+      box.querySelector('p').textContent=e.message||'자료를 열지 못했습니다.';
       retry.onclick=()=>{if(c.visibility==='public'){view(c);return;}if(!window.KCA_AUTH?.session)end();dialog.close();open(()=>view(c),c.visibility,c.id);};
-      box.append(label,retry);
+      retry.focus();
     }
     async function fetchPart(start,known=''){
       if(!valid())throw Error('열람 종료');
@@ -594,7 +893,7 @@ function campaignPair(items){if(items.length===1&&items[0].campaignId==='campaig
         done+=part.length;
         }
         r.bytes='';bar.max=total;bar.value=done;
-        msg.textContent=done===total?'화면을 준비하고 있습니다…':'자료를 불러오는 중 '+Math.floor(100*done/total)+'%';
+        if(done<total)hint.textContent='전체 자료의 '+Math.floor(100*done/total)+'%를 받았습니다.';
       }
       addPart(head,0);
       async function receive(){
@@ -611,6 +910,8 @@ function campaignPair(items){if(items.length===1&&items[0].campaignId==='campaig
       }
       }
       if(!valid())return;
+      msg.textContent='화면을 준비하고 있어요';
+      hint.textContent='잠시만 기다려 주세요.';
       if(mime==='application/pdf'){
         const lib=await preparePdf();
         if(!valid())return;
