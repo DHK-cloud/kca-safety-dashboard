@@ -95,19 +95,25 @@
 .issue .card-hit:focus-visible{outline:3px solid #09987a;outline-offset:-4px}
 @media(max-width:500px){.issue .issue-info{padding:14px 16px}.issue .issue-title{font-size:17px}}
 </style><style>
-#readerDisplay{min-width:0;max-width:100%;margin-top:14px}
-#readerDisplay progress{width:100%;accent-color:#057561}
+#readerDisplay{min-width:0;max-width:100%;margin-top:8px}
+#readerDisplay progress{width:100%;accent-color:#08755f}
 .loadState{padding:14px 0;color:#274b55}
-.pageTools{display:flex;align-items:center;gap:6px;justify-content:space-between;padding:6px 0 10px;font-size:13px;font-weight:700}
-.pageTools button{border:1px solid #c8dfdb;background:#edf8f5;color:#13544d;border-radius:9px;min-height:42px;padding:0 12px;cursor:pointer}
+.pageTools{display:flex;align-items:center;gap:6px;justify-content:space-between;padding:5px 0 9px;font-size:13px;font-weight:700}
+.pageTools button{border:1px solid #c8dfdb;background:#edf8f5;color:#13544d;border-radius:9px;min-height:40px;padding:0 12px;cursor:pointer}
 .pageTools button:disabled{opacity:.45}
-.pageScroll{overflow:auto;max-height:60vh;max-height:60dvh;background:#eef2f2;overscroll-behavior:contain}
-.pageScroll canvas{display:block;max-width:none;height:auto}
-#detail:has(#readerDisplay){width:min(960px,calc(100vw - 24px));max-height:94dvh}
-@media(max-width:600px){#detail:has(#readerDisplay){padding:12px;border-radius:14px;width:calc(100vw - 12px);max-width:calc(100vw - 12px)}
-#detail:has(#readerDisplay) .detail-title{font-size:16px;line-height:1.35;margin:8px 0}
-.pageTools button{padding:0 9px;font-size:13px}.pageScroll{max-height:calc(92dvh - 175px)}}
-@media(max-height:500px){.pageScroll{max-height:none}.pageTools{position:sticky;top:0;background:white;z-index:1}}
+.pageScroll{overflow:auto;max-height:65vh;max-height:65dvh;background:#e0e8ea;overscroll-behavior:contain;overflow-anchor:none;scrollbar-gutter:stable;outline-offset:2px}
+.pageSheet{position:relative;background:white;width:100%;margin-bottom:9px;box-shadow:0 1px 4px #162d3f22;cursor:pointer}
+.pageSheet:last-child{margin-bottom:0;cursor:auto}
+.pageSheet:empty:before{content:attr(data-page) '쪽 준비 중…';position:absolute;inset:0;display:grid;place-items:center;color:#537075;font-size:13px}
+.pageSheet canvas{display:block;width:100%;height:auto;max-width:none}
+.pageScroll.enlarged .pageSheet{width:175%;cursor:default}
+.readerTip{color:#536d74;text-align:center;font-size:12px;margin:8px 0 0;line-height:1.4}
+#detail:has(#readerDisplay){width:min(980px,calc(100vw - 24px));max-height:95dvh;padding:16px 20px}
+#detail:has(#readerDisplay) .detail-title{margin:4px 0 6px;font-size:18px;line-height:1.3}
+@media(max-width:600px){#detail:has(#readerDisplay){padding:10px;border-radius:14px;width:calc(100vw - 10px);max-width:calc(100vw - 10px)}
+#detail:has(#readerDisplay) .detail-title{font-size:15px}
+.pageTools button{padding:0 9px;font-size:13px}.pageScroll{max-height:calc(94dvh - 185px);scrollbar-gutter:auto}}
+@media(max-height:500px){.pageScroll{max-height:68dvh}.pageTools{position:sticky;top:0;z-index:1;background:white}#detail:has(#readerDisplay) .detail-title,.readerTip{display:none}#detail:has(#readerDisplay){padding:6px 12px}}
 </style></head>
 <body>
   <a class="skip" href="#main">본문으로 이동</a>
@@ -292,7 +298,7 @@ window.KCA_PUBLIC_BOOT={"schemaVersion":1,"demo":false,"settings":{"organization
 function campaignPair(items){if(items.length===1&&items[0].campaignId==='campaign_safety_2026_09')return cards(items);const sorted=[...items].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))),image=sorted.find(c=>['cards','photo'].includes(c.format)),video=sorted.find(c=>c.format==='video');return `<div class="latest-news-grid campaign-pair">${image?(image.locked?card(image):`<button class="latest-news campaign-image" data-content="${esc(image.id)}">${image.hidePreview?art(image):`<img src="${esc(imageUrl(image.url))}" alt="${esc(image.title)}" loading="lazy">`}<div class="news-copy"><span class="news-label">캠페인 이미지 · 크게 보기</span><strong>${esc(image.title)}</strong></div></button>`):'<div class="empty">캠페인 이미지 준비 중</div>'}${video?(video.locked?card(video):`<article class="latest-news video"><div class="home-video-preview">${video.hidePreview?`<button class="cover-play" data-content="${esc(video.id)}" aria-label="${esc(video.title)} 열기">${art(video)}<span>▶ 영상 열기</span></button>`:mediaPreview(video.url,'video',video.title).replace('loading="eager"','loading="lazy"')}</div><div class="news-copy"><span class="news-label">안전교육영상</span><h3>${esc(video.title)}</h3><button class="text-button" data-content="${esc(video.id)}">교육영상 열기 ↗</button></div></article>`):'<div class="empty">안전교육영상 준비 중</div>'}</div>`;}
 
   function campaignCards(items){return items.map(card).join('');}
-  function photoDetail(c){const p=['cards','photo'].includes(c.format)?{url:c.url,label:c.title}:campaignPhoto(c);if(!p)return;showDialog(p.label||c.title,`${['pdf','ppt'].includes(c.sourceFormat)?mediaPreview(p.url,c.sourceFormat,p.label):`<figure class="campaign-enlarged"><img src="${esc(imageUrl(p.url,2000))}" alt="${esc(p.label||c.title)}"></figure>`}<div class="detail-links">${link(p.url,c.format==='cards'?'원본 카드뉴스 열기 ↗':'원본 교육자료 열기 ↗')}</div>`);}
+  function photoDetail(c){if(c.sourceFormat==='pdf'&&c.visibility==='public'&&safeUrl(c.url)&&new URL(c.url).origin===location.origin)return KCA_READER.view(c);const p=['cards','photo'].includes(c.format)?{url:c.url,label:c.title}:campaignPhoto(c);if(!p)return;showDialog(p.label||c.title,`${['pdf','ppt'].includes(c.sourceFormat)?mediaPreview(p.url,c.sourceFormat,p.label):`<figure class="campaign-enlarged"><img src="${esc(imageUrl(p.url,2000))}" alt="${esc(p.label||c.title)}"></figure>`}<div class="detail-links">${link(p.url,c.format==='cards'?'원본 카드뉴스 열기 ↗':'원본 교육자료 열기 ↗')}</div>`);}
   function art(c){if(c.locked||c.hidePreview||c.visibility==='password'||c.visibility==='staff')return `<div class="art ${c.locked?'locked-art':'designed-art'}"><span class="art-label">${esc(categoryName(c.categoryId))}</span><span class="poster-format">${esc(formats[c.format]||'자료')}</span>${icon(c.locked?'lock':c.format==='video'?'book':'file')}</div>`;const cat=c.categoryId;const cls=cat==='ai'?'ai':cat==='docs'?'docs':cat==='marine'?'marine':cat==='season'?'season':'';const name=cat==='ai'?'ai':cat==='docs'?'file':cat==='marine'?'ship':cat==='season'?'weather':'check';const thumbnail=c.locked?'':(['cards','photo','video'].includes(c.format)?imageUrl(c.thumbnail||c.url):safeUrl(c.thumbnail));return thumbnail?`<div class="asset-cover ${c.format==='video'?'video':''}"><img class="thumb" src="${esc(thumbnail)}" alt="" loading="lazy" referrerpolicy="no-referrer"></div>`:`<div class="art ${cls}"><span class="art-label">${esc(categoryName(cat))}</span><span class="art-title">${esc(c.title)}</span>${icon(name)}${state.data.demo?'<span class="sample-tag">구성 예시</span>':''}</div>`;}
   function issueCard(c){
     const [year,m]=c.date.split('-'),month=Number(m),locked=!!c.locked;
@@ -477,14 +483,39 @@ function campaignPair(items){if(items.length===1&&items[0].campaignId==='campaig
 </script><script>/* 비밀번호는 서버에서 검증하며, 열람 토큰은 이 탭의 메모리에만 보관합니다. */
 (() => {
   'use strict';const A=()=>KCA_APP,$=s=>document.querySelector(s);let readerToken='',readerUntil=0,data=null,dataAt=0;
-  function rpc(action,payload){return new Promise((resolve,reject)=>{if(!A().apiUrl()){reject(Error('실제 저장 연결 전입니다.'));return;}const nonce=crypto.randomUUID(),frame=document.createElement('iframe'),form=document.createElement('form'),input=document.createElement('textarea');frame.name='reader_'+nonce.replaceAll('-','');frame.hidden=true;frame.title='보호 자료 열람 응답';form.method='POST';form.action=A().apiUrl();form.target=frame.name;form.hidden=true;input.name='payload';input.value=JSON.stringify({nonce,origin:location.origin,action,data:payload});form.append(input);document.body.append(frame,form);let timer;const done=(err,v)=>{clearTimeout(timer);window.removeEventListener('message',receive);frame.remove();form.remove();err?reject(err):resolve(v);};const receive=e=>{let host;try{host=new URL(e.origin).hostname;}catch{return;}if(host!=='script.google.com'&&!host.endsWith('.googleusercontent.com'))return;if(e.data?.type!=='KCA_RPC_RESULT'||e.data.nonce!==nonce)return;const r=e.data.result;r?.ok?done(null,r.data):done(Error(r?.error||'열람을 확인하지 못했습니다.'));};window.addEventListener('message',receive);timer=setTimeout(()=>done(Error('열람 응답을 확인하지 못했습니다.')),60000);form.submit();});}
-  async function authorize(password,openId){const r=await rpc('unlockReader',{password,openId});firstPart=r.first?{id:openId,part:r.first}:null;readerToken=r.token;readerUntil=Date.now()+29*60000;data=r.data;dataAt=Date.now();A().invalidateCatalog();return true;}
+  let useFrame=false;
+  async function rpc(action,data){
+    if(useFrame||!A().apiUrl()||!window.AbortSignal?.timeout)return frameRpc(action,data);
+    const payload=JSON.stringify({nonce:crypto.randomUUID(),origin:location.origin,action,data,transport:'json'});
+    let result;
+    try{
+      const res=await fetch(A().apiUrl(),{method:'POST',credentials:'omit',cache:'no-store',body:new URLSearchParams({payload}),signal:AbortSignal.timeout(55000)});
+      result=await res.json();
+    }catch(e){
+      useFrame=true;
+      if(e.name==='TimeoutError')throw Error('응답이 늦어지고 있습니다. 다시 시도해 주세요.');
+      return frameRpc(action,data);
+    }
+    if(!result?.ok)throw Error(result?.error||'열람을 확인하지 못했습니다.');
+    return result.data;
+  }
+  function frameRpc(action,payload){return new Promise((resolve,reject)=>{if(!A().apiUrl()){reject(Error('실제 저장 연결 전입니다.'));return;}const nonce=crypto.randomUUID(),frame=document.createElement('iframe'),form=document.createElement('form'),input=document.createElement('textarea');frame.name='reader_'+nonce.replaceAll('-','');frame.hidden=true;frame.title='보호 자료 열람 응답';form.method='POST';form.action=A().apiUrl();form.target=frame.name;form.hidden=true;input.name='payload';input.value=JSON.stringify({nonce,origin:location.origin,action,data:payload});form.append(input);document.body.append(frame,form);let timer;const done=(err,v)=>{clearTimeout(timer);window.removeEventListener('message',receive);frame.remove();form.remove();err?reject(err):resolve(v);};const receive=e=>{let host;try{host=new URL(e.origin).hostname;}catch{return;}if(host!=='script.google.com'&&!host.endsWith('.googleusercontent.com'))return;if(e.data?.type!=='KCA_RPC_RESULT'||e.data.nonce!==nonce)return;const r=e.data.result;r?.ok?done(null,r.data):done(Error(r?.error||'열람을 확인하지 못했습니다.'));};window.addEventListener('message',receive);timer=setTimeout(()=>done(Error('열람 응답을 확인하지 못했습니다.')),60000);form.submit();});}
+  async function authorize(password,openId){const r=await rpc('unlockReader',{password,openId});forgetPdfs();firstPart=r.first?{id:openId,part:r.first}:null;readerToken=r.token;readerUntil=Date.now()+29*60000;data=r.data;dataAt=Date.now();A().invalidateCatalog();return true;}
   async function catalog(force=false){if(!readerToken||readerUntil<=Date.now()){end();throw Error('열람 시간이 끝났습니다. 다시 열어주세요.');}try{if(force||!data||Date.now()-dataAt>60000){data=await rpc('readerData',{token:readerToken});dataAt=Date.now();}return data;}catch(e){end();throw e;}}
-  function end(){firstPart=null;readerToken='';readerUntil=0;data=null;dataAt=0;window.KCA_APP?.invalidateCatalog();}
+  function end(){forgetPdfs();firstPart=null;readerToken='';readerUntil=0;data=null;dataAt=0;window.KCA_APP?.invalidateCatalog();}
   function open(done=null,visibility='password',openId=''){const finish=async()=>{if(done)await done();else{location.hash='library';A().render();}};if(window.KCA_AUTH?.session){finish();return;}if(visibility!=='staff'&&readerToken&&readerUntil>Date.now()){finish();return;}A().showDialog(visibility==='staff'?'허용 계정 자료 열기':'보호 자료 열기',`<p>${visibility==='staff'?'이 자료는 허용 계정으로 로그인해야 열 수 있습니다.':'비밀번호로 잠금을 해제하면 같은 자료실에서 이어서 볼 수 있습니다.'}</p>${visibility==='staff'?'':`<form id="readerUnlockForm"><label class="block-label">열람 비밀번호<input type="password" name="password" required autocomplete="current-password" maxlength="128"></label><button type="submit" class="save-report">자료 잠금 해제</button><p id="readerFeedback" role="status"></p></form>`}<div class="detail-links"><button id="readerAccount" class="outline-btn">계정 로그인</button></div>`);$('#readerAccount').onclick=async()=>{$('#detail').close();try{await KCA_AUTH.ensureLogin();await finish();}catch(e){A().toast(e.message);}};if($('#readerUnlockForm'))$('#readerUnlockForm').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('[type=submit]');b.disabled=true;$('#readerFeedback').textContent=openId?'열람번호를 확인하고 자료를 불러오는 중입니다…':'열람번호 확인 중…';try{await authorize(f.elements.password.value,openId);f.elements.password.value='';if(!openId)$('#detail').close();await finish();}catch(err){if($('#readerFeedback'))$('#readerFeedback').textContent=err.message;if(b.isConnected)b.disabled=false;}};}
   function render(){location.hash='library';A().render();}
   function passwordSettings(){A().showDialog('열람 비밀번호 설정·변경',`<form id="readerPasswordSettings"><p>숫자 4자리 또는 문자 4자 이상으로 설정하세요. 비밀번호 단계 자료에 공통으로 적용하며 변경하면 기존 열람은 종료됩니다.</p><label class="block-label">새 열람 비밀번호<input name="password" type="password" minlength="4" maxlength="128" required autocomplete="new-password"></label><label class="block-label">새 비밀번호 확인<input name="confirm" type="password" minlength="4" maxlength="128" required autocomplete="new-password"></label><button class="save-report" type="submit">비밀번호 변경 저장</button><p id="passwordSettingsStatus" role="status"></p></form>`);$('#readerPasswordSettings').onsubmit=async e=>{e.preventDefault();const f=e.target;if(f.elements.password.value!==f.elements.confirm.value){$('#passwordSettingsStatus').textContent='두 비밀번호가 다릅니다.';return;}const b=f.querySelector('[type=submit]');b.disabled=true;try{await KCA_AUTH.rpc('setViewerPassword',{password:f.elements.password.value,confirm:f.elements.confirm.value});f.elements.password.value='';f.elements.confirm.value='';end();$('#detail').close();A().toast('열람 비밀번호를 변경했습니다.');}catch(err){if($('#passwordSettingsStatus'))$('#passwordSettingsStatus').textContent=err.message;if(b.isConnected)b.disabled=false;}};}
-  let firstPart=null, pdfEngine;
+  let firstPart=null, pdfEngine,clearTimer;
+  const recentPdfs=new Map();
+  function forgetPdfs(){recentPdfs.clear();clearTimeout(clearTimer);}
+  function rememberPdf(id,bytes,stamp){
+    if(bytes.length>5200000||readerUntil<=Date.now())return;
+    if(recentPdfs.size>=2)recentPdfs.delete(recentPdfs.keys().next().value);
+    recentPdfs.set(id,{bytes:bytes.slice(),stamp});
+    clearTimeout(clearTimer);clearTimer=setTimeout(forgetPdfs,Math.max(0,readerUntil-Date.now()));
+  }
+  window.addEventListener('pagehide',forgetPdfs);
   function preparePdf(){
     if(!pdfEngine)pdfEngine=import('./pdf-viewer/legacy/build/pdf.min.mjs').then(lib=>{
       lib.GlobalWorkerOptions.workerSrc=new URL('./pdf-viewer/legacy/build/pdf.worker.min.mjs',location.href).href;
@@ -496,54 +527,73 @@ function campaignPair(items){if(items.length===1&&items[0].campaignId==='campaig
     const dialog=$('#detail');
     A().showDialog(c.title,'<div id="readerDisplay"><div class="loadState" role="status">자료를 불러오는 중입니다…</div><progress aria-label="받은 자료"></progress></div>');
     const box=$('#readerDisplay'), msg=box.firstChild,bar=box.lastChild;
-    let src,expiry,task,stopped=false,renderTask;
+    let src,expiry,task,stopped=false,renderTask,resize;
     const valid=()=>!stopped&&dialog.open&&box.isConnected;
     function release(){
       stopped=true;
       dialog.removeEventListener('close',onClose);
       clearTimeout(expiry);
       if(src)URL.revokeObjectURL(src);
+      resize?.disconnect();
       if(renderTask)renderTask.cancel();
       if(task)task.destroy().catch(()=>{});
       box.replaceChildren();
     }
     function onClose(){if(!dialog.open||!box.isConnected)release();}
     dialog.addEventListener('close',onClose);
-    if(!window.KCA_AUTH?.session)expiry=setTimeout(()=>{if(valid()){release();dialog.close();}},Math.max(0,readerUntil-Date.now()));
+    if(c.visibility!=='public'&&!window.KCA_AUTH?.session)expiry=setTimeout(()=>{if(valid()){release();dialog.close();}},Math.max(0,readerUntil-Date.now()));
     function fail(e){
       if(!valid())return;
       release();
       const label=document.createElement('p'),retry=document.createElement('button');
       label.textContent=e.message||'자료를 열지 못했습니다.';
       retry.className='outline-btn';retry.textContent='다시 시도';
-      retry.onclick=()=>{if(!window.KCA_AUTH?.session)end();dialog.close();open(()=>view(c),c.visibility,c.id);};
+      retry.onclick=()=>{if(c.visibility==='public'){view(c);return;}if(!window.KCA_AUTH?.session)end();dialog.close();open(()=>view(c),c.visibility,c.id);};
       box.append(label,retry);
     }
-    async function fetchPart(start){
+    async function fetchPart(start,known=''){
       if(!valid())throw Error('열람 종료');
-      const payload={id:c.id,start,fast:true};
+      const payload={id:c.id,start,fast:true,known};
       if(window.KCA_AUTH?.session)return KCA_AUTH.rpc('protectedPart',payload);
       if(!readerToken||readerUntil<=Date.now())throw Error('열람 시간이 끝났습니다.');
       return rpc('readerPart',{...payload,token:readerToken});
     }
     try{
+      let bytes,mime;
+      if(c.visibility==='public'){
+        if(new URL(c.url).origin!==location.origin)throw Error('자료 주소를 확인해 주세요.');
+        const res=await fetch(c.url);
+        if(!res.ok)throw Error('자료를 열 수 없습니다.');
+        bytes=new Uint8Array(await res.arrayBuffer());mime='application/pdf';
+      }else{
       if(!c.id.startsWith('view_'))throw Error('목록이 변경되었습니다. 새로고침해 주세요.');
       const cached=firstPart;firstPart=null;
-      const head=cached?.id===c.id?cached.part:await fetchPart(0);
+      const previous=!window.KCA_AUTH?.session&&readerUntil>Date.now()?recentPdfs.get(c.id):null;
+      const head=cached?.id===c.id?cached.part:await fetchPart(0,previous?.stamp);
+      if(head.reuse===true&&previous){
+        bytes=previous.bytes.slice();mime='application/pdf';
+      }else{
       if(!valid())return;
-      const {total,mime}=head,step=head.step||2097152;
+      mime=head.mime;const {total}=head,step=head.step||2097152;
       if(!Number.isSafeInteger(total)||total<1||total>52428800||![2097152,4194304].includes(step)||
          !['application/pdf','image/jpeg','image/png','video/mp4'].includes(mime))throw Error('지원하지 않는 자료 형식입니다.');
       const pdf=mime==='application/pdf';
       if(pdf)preparePdf().catch(()=>{});
-      const bytes=new Uint8Array(total);
+      bytes=new Uint8Array(total);
       let done=0,next=step;
       function addPart(r,start){
         if(r.start!==start||r.total!==total||r.mime!==mime||!r.bytes)throw Error('자료가 변경됐습니다. 다시 열어 주세요.');
+        if(typeof Uint8Array.fromBase64==='function'){
+          const decoded=Uint8Array.fromBase64(r.bytes);
+          if(decoded.length!==Math.min(step,total-start))throw Error('자료가 일부만 전송됐습니다.');
+          bytes.set(decoded,start);done+=decoded.length;
+        }else{
         const part=atob(r.bytes);
         if(part.length!==Math.min(step,total-start))throw Error('자료가 일부만 전송됐습니다.');
         for(let i=0;i<part.length;i++)bytes[start+i]=part.charCodeAt(i);
-        r.bytes='';done+=part.length;bar.max=total;bar.value=done;
+        done+=part.length;
+        }
+        r.bytes='';bar.max=total;bar.value=done;
         msg.textContent=done===total?'화면을 준비하고 있습니다…':'자료를 불러오는 중 '+Math.floor(100*done/total)+'%';
       }
       addPart(head,0);
@@ -557,38 +607,107 @@ function campaignPair(items){if(items.length===1&&items[0].campaignId==='campaig
       await Promise.all([receive(),receive(),receive()]);
       if(!valid())return;
       if(done!==total)throw Error('자료 전송이 중단됐습니다.');
-      if(pdf){
+      if(pdf&&!window.KCA_AUTH?.session&&valid())rememberPdf(c.id,bytes,head.stamp);
+      }
+      }
+      if(!valid())return;
+      if(mime==='application/pdf'){
         const lib=await preparePdf();
         if(!valid())return;
         task=lib.getDocument({data:bytes,isEvalSupported:false,cMapUrl:new URL('./pdf-viewer/cmaps/',location.href).href,cMapPacked:true,standardFontDataUrl:new URL('./pdf-viewer/standard_fonts/',location.href).href});
         const doc=await task.promise;
         if(!valid())return;
-        box.innerHTML='<div class="pageTools"><button type="button" aria-label="이전 쪽">‹ 이전</button><span role="status"></span><button type="button" aria-label="다음 쪽">다음 ›</button><button type="button" aria-label="확대 또는 축소">확대</button></div><div class="pageScroll"><canvas></canvas></div>';
-        const [prev,after,zoom]=box.querySelectorAll('button'),counter=box.querySelector('span'),scroller=box.lastChild,canvas=scroller.firstChild;
-        let pageNum=1,wide=false;
-        async function draw(n){
-          prev.disabled=after.disabled=zoom.disabled=true;
-          counter.textContent=n+' / '+doc.numPages+'쪽';
-          try{
-            const page=await doc.getPage(n);
-            if(!valid())return;
-            const unit=page.getViewport({scale:1});
-            const width=Math.max(320,scroller.clientWidth)*(wide?1.8:1);
-            const scale=Math.min(width*Math.min(2.5,window.devicePixelRatio||1)/unit.width,Math.sqrt(5000000/(unit.width*unit.height)));
-            const viewport=page.getViewport({scale});
-            canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
-            canvas.style.width=wide?'180%':'100%';
-            canvas.setAttribute('aria-label',c.title+' '+n+'쪽');
-            renderTask=page.render({canvasContext:canvas.getContext('2d'),viewport});
-            await renderTask.promise;
-            page.cleanup();renderTask=null;pageNum=n;
-            scroller.scrollTo(0,0);dialog.scrollTop=0;
-            prev.disabled=n<=1;after.disabled=n>=doc.numPages;zoom.disabled=false;
-          }catch(e){if(valid())fail(Error('해당 페이지를 표시하지 못했습니다.'));}
+        box.innerHTML='<div class="pageTools"><button type="button" aria-label="이전 쪽">‹ 이전</button><span role="status"></span><button type="button" aria-label="다음 쪽">다음 ›</button><button type="button" aria-label="확대 또는 축소">확대</button></div><div class="pageScroll" tabindex="0" aria-label="문서 연속 보기"></div><p class="readerTip">쪽을 누르면 다음 장으로 넘어갑니다. 아래로 스크롤해도 됩니다.</p>';
+        const [prev,nextPage,zoom]=box.querySelectorAll('button'),counter=box.querySelector('span'),scroller=box.querySelector('.pageScroll');
+        let current=0,zoomed=false,busy=false,frame=0;
+        const first=await doc.getPage(1);
+        if(!valid())return;
+        const base=first.getViewport({scale:1});
+        const sheets=Array.from({length:doc.numPages},(_,i)=>{
+          const sheet=document.createElement('div');
+          sheet.className='pageSheet';sheet.dataset.page=i+1;
+          sheet.style.aspectRatio=base.width+' / '+base.height;
+          scroller.append(sheet);return sheet;
+        });
+        function padEnd(){
+          const last=sheets[sheets.length-1];
+          last.style.marginBottom=sheets.length>1?Math.max(0,scroller.clientHeight-last.offsetHeight)+'px':'0';
         }
-        prev.onclick=()=>draw(pageNum-1);after.onclick=()=>draw(pageNum+1);
-        zoom.onclick=()=>{wide=!wide;zoom.textContent=wide?'맞춤':'확대';draw(pageNum);};
-        await draw(1);return;
+        function controls(){
+          counter.textContent=(current+1)+' / '+sheets.length+'쪽';
+          prev.disabled=current===0;nextPage.disabled=current===sheets.length-1;
+        }
+        const offset=i=>sheets[i].offsetTop-sheets[0].offsetTop;
+        async function paint(){
+          if(busy||!valid())return;
+          busy=true;
+          try{
+            while(valid()){
+              const area=scroller.getBoundingClientRect();
+              const visible=[];
+              for(let i=0;i<sheets.length;i++){
+                const rect=sheets[i].getBoundingClientRect();
+                if(rect.bottom>area.top && rect.top<area.bottom)visible.push(i);
+              }
+              const targets=[...new Set([current,...visible,(visible.at(-1)??current)+1,current-1])].filter(i=>i>=0&&i<sheets.length);
+              for(let i=0;i<sheets.length;i++){
+                if(!targets.includes(i)&&sheets[i].firstChild)sheets[i].replaceChildren();
+              }
+              const idx=targets.find(i=>!sheets[i].firstChild||sheets[i].dataset.zoom!==String(zoomed));
+              if(idx===undefined)break;
+              const sheet=sheets[idx],page=await doc.getPage(idx+1);
+              if(!valid())break;
+              const unit=page.getViewport({scale:1}),mode=zoomed;
+              const scale=Math.min(sheet.clientWidth*Math.min(2.5,devicePixelRatio||1)/unit.width,Math.sqrt(3600000/(unit.width*unit.height)));
+              const viewport=page.getViewport({scale:Math.max(.1,scale)});
+              const canvas=document.createElement('canvas');
+              canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+              canvas.setAttribute('aria-label',c.title+' '+(idx+1)+'쪽');
+              renderTask=page.render({canvasContext:canvas.getContext('2d'),viewport});
+              await renderTask.promise;renderTask=null;page.cleanup();
+              if(!valid())break;
+              const before=offset(current);
+              sheet.style.aspectRatio=unit.width+' / '+unit.height;
+              sheet.replaceChildren(canvas);sheet.dataset.zoom=String(mode);
+              if(idx===sheets.length-1)padEnd();
+              if(idx<current)scroller.scrollTop+=offset(current)-before;
+              if(sheet===sheets[0])box.dataset.ready='true';
+            }
+          }catch(e){if(valid())fail(Error('페이지를 표시하지 못했습니다. 다시 열어 주세요.'));}
+          finally{busy=false;}
+        }
+        function move(i){
+          current=Math.max(0,Math.min(sheets.length-1,i));
+          padEnd();scroller.scrollTo(0,offset(current));controls();paint();
+        }
+        scroller.onscroll=()=>{
+          if(frame)return;
+          frame=requestAnimationFrame(()=>{
+            frame=0;if(!valid())return;
+            const y=scroller.scrollTop+Math.min(60,scroller.clientHeight*.18);
+            let i=0;
+            while(i+1<sheets.length&&offset(i+1)<=y)i++;
+            if(scroller.scrollTop>0&&scroller.scrollTop+scroller.clientHeight>=scroller.scrollHeight-2)i=sheets.length-1;
+            current=i;controls();paint();
+          });
+        };
+        let press;
+        scroller.onpointerdown=e=>{press=[e.clientX,e.clientY,scroller.scrollTop];};
+        scroller.onclick=e=>{
+          const sheet=e.target.closest('.pageSheet');
+          if(!sheet||zoomed||!press||Math.abs(e.clientX-press[0])+Math.abs(e.clientY-press[1])>10||Math.abs(press[2]-scroller.scrollTop)>8)return;
+          press=null;
+          const n=Number(sheet.dataset.page);
+          if(n<sheets.length)move(n);
+        };
+        scroller.onkeydown=e=>{
+          if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();move(current+(e.key==='ArrowRight'?1:-1));}
+        };
+        prev.onclick=()=>move(current-1);nextPage.onclick=()=>move(current+1);
+        zoom.onclick=()=>{zoomed=!zoomed;scroller.classList.toggle('enlarged',zoomed);zoom.textContent=zoomed?'맞춤':'확대';move(current);};
+        resize=new ResizeObserver(()=>{if(valid())move(current);});
+        resize.observe(scroller);
+        dialog.scrollTop=0;padEnd();controls();await paint();return;
       }
       const video=mime==='video/mp4',el=document.createElement(video?'video':'img');
       el.style.cssText='display:block;width:100%;max-height:70vh;object-fit:contain';
