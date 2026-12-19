@@ -382,7 +382,11 @@ function campaignPair(items){if(items.length===1&&items[0].campaignId==='campaig
     });
   }
   function detail(c){if(c.visibility && c.visibility!=="public")return KCA_READER.view(c);if(['cards','photo'].includes(c.format)){photoDetail(c);return;}const a=(c.attachments||[]).filter(a=>!['cards','photo'].includes(a.format)&&safeUrl(a.url));$('#detailType').textContent=`${formats[c.format]||'자료'} · ${categoryName(c.categoryId)}`;$('#detailBody').innerHTML=`<h2 class="detail-title">${esc(c.title)}</h2><p class="detail-summary">${esc(c.summary)}</p>${mediaPreview(c.url,c.format,c.title)}<div class="body-text">${esc(c.body)}</div><div class="detail-links">${link(c.url,'원본 자료 열기 ↗')}${attachmentControls(a)}</div><p class="detail-meta">${esc(c.date||'등록일 미입력')} · ${esc(categoryName(c.categoryId))}</p>`;if(!$('#detail').open)$('#detail').showModal();bindAttachmentPreview(a,()=>detail(c));}
-  async function openContent(id){let c=catalog().find(c=>c.id===id);if(!c){const parent=(state.data.lockedContents||[]).find(x=>id.startsWith(x.id+'__asset_'));if(parent){KCA_READER.open(async()=>{await refreshCatalog();await openContent(id);},parent.visibility);}return;}if(c.visibility!=='public'){if(c.locked){
+  async function openContent(id){let c=catalog().find(c=>c.id===id);if(!c){const parent=(state.data.lockedContents||[]).find(x=>id.startsWith(x.id+'__asset_'));if(parent){KCA_READER.open(async()=>{await refreshCatalog();await openContent(id);},parent.visibility);}return;}if(c.visibility!=='public'){
+    if(c.visibility==='password'&&window.KCA_READER?.enabled&&!window.KCA_AUTH?.session&&c.id.startsWith('view_')){
+      return KCA_READER.view(c);
+    }
+    if(c.locked){
       if(c.format==='pdf'||c.format==='cards')KCA_READER.preparePdf().catch(()=>{});
       KCA_READER.open(async()=>{
         await refreshCatalog();
